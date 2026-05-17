@@ -1,4 +1,10 @@
-"""Config file discovery and platform-specific paths."""
+"""
+Config file discovery and platform-specific paths.
+
+This module stores a registry of known MCP applications and where they keep 
+their configuration files across macOS, Windows, and Linux. It handles expanding 
+these templates into actual file paths on the local system or external drives.
+"""
 
 from __future__ import annotations
 
@@ -10,14 +16,22 @@ from pathlib import Path
 
 
 class FileType(Enum):
-    """Supported config file types."""
+    """
+    The format of the configuration file.
+    
+    Most apps use JSON. Codex CLI uses TOML.
+    """
 
     JSON = "json"
     TOML = "toml"
 
 
 class McpKey(Enum):
-    """Key name for MCP servers section."""
+    """
+    The syntax used for the top-level MCP key.
+    
+    JSON configs use `mcpServers`. TOML configs use `mcp_servers`.
+    """
 
     CAMEL = "mcpServers"  # JSON files
     SNAKE = "mcp_servers"  # TOML files
@@ -25,25 +39,39 @@ class McpKey(Enum):
 
 @dataclass
 class ConfigLocation:
-    """A known MCP config file location."""
+    """
+    A template mapping an app to its configuration file location.
+
+    Attributes:
+        app_name: Display name of the application (e.g., "Cursor").
+        path_template: The path containing placeholders (`{home}`, `{appdata}`, `{config}`) 
+            that will be replaced with OS-specific directories at runtime.
+        file_type: Whether the file is JSON or TOML.
+        mcp_key: Whether the file expects `mcpServers` or `mcp_servers`.
+        nested_path: List of keys if the MCP config is nested inside other JSON objects 
+            rather than living at the root level. None if at the root.
+    """
 
     app_name: str
-    path_template: str  # Uses {home}, {appdata}, {config} placeholders
+    path_template: str  
     file_type: FileType
     mcp_key: McpKey
-    nested_path: list[str] | None = (
-        None  # For nested mcpServers (e.g., ["mcp", "servers"])
-    )
+    nested_path: list[str] | None = None
 
     def expand_path(self, home: Path, mounts: list[Path] | None = None) -> list[Path]:
-        """Expand path template to actual paths.
+        """
+        Evaluate the path template into actual, existing filesystem paths.
+
+        Replaces placeholders with real paths for the current OS. If `mounts` are
+        provided (e.g., connected external drives), evaluates paths on those drives too.
+        Only returns paths that physically exist on disk.
 
         Args:
-            home: User's home directory
-            mounts: Optional list of mount points to search
+            home: The user's home directory.
+            mounts: Optional list of mount points to search.
 
         Returns:
-            List of expanded paths that exist
+            A list of valid, existing `Path` objects.
         """
         paths: list[Path] = []
         bases = [home]
@@ -58,7 +86,12 @@ class ConfigLocation:
         return paths
 
     def _expand_for_base(self, base: Path, home: Path) -> Path | None:
-        """Expand path for a specific base directory."""
+        """
+        Generate a path by injecting OS-specific directories into the template.
+        
+        Handles macOS (`Library/Application Support`), Windows (`AppData/Roaming`), 
+        and Linux (`.config`).
+        """
         template = self.path_template
 
         # Platform-specific replacements
@@ -70,7 +103,7 @@ class ConfigLocation:
         elif system == "Windows":
             appdata = Path(os.environ.get("APPDATA", base / "AppData" / "Roaming"))
             if base != home:
-                # For mounts, adjust appdata relative to base
+                # When searching an external mount on Windows, fallback to a standard structure
                 appdata = base / "AppData" / "Roaming"
             config = appdata
         else:  # Linux
@@ -88,7 +121,7 @@ class ConfigLocation:
             return None
 
 
-# All known MCP config locations
+# Registry of known AI applications and their MCP config file paths
 KNOWN_LOCATIONS: list[ConfigLocation] = [
     # Claude Desktop
     ConfigLocation(
@@ -125,7 +158,7 @@ KNOWN_LOCATIONS: list[ConfigLocation] = [
         file_type=FileType.JSON,
         mcp_key=McpKey.CAMEL,
     ),
-    # Codex CLI (TOML)
+    # Codex CLI (uses TOML instead of JSON)
     ConfigLocation(
         app_name="Codex CLI",
         path_template="{home}/.codex/config.toml",
@@ -235,7 +268,10 @@ KNOWN_LOCATIONS: list[ConfigLocation] = [
 
 @dataclass
 class DiscoveredConfig:
-    """A discovered config file with its metadata."""
+    """
+    A single target config file discovered on the local system.
+    Ties the abstract `ConfigLocation` definition to a real `Path` on disk.
+    """
 
     location: ConfigLocation
     path: Path
@@ -244,13 +280,14 @@ class DiscoveredConfig:
 def discover_configs(
     mounts: list[str] | None = None,
 ) -> list[DiscoveredConfig]:
-    """Discover all MCP config files on the system.
+    """
+    Scan the file system for all known MCP config files.
 
     Args:
-        mounts: Optional list of mount points to search
+        mounts: External volume paths to scan in addition to the user's home directory.
 
     Returns:
-        List of discovered config files
+        List of DiscoveredConfig objects mapping actual files on disk.
     """
     home = Path.home()
     mount_paths = [Path(m) for m in mounts] if mounts else None
@@ -266,7 +303,12 @@ def discover_configs(
 
 
 def get_default_source() -> Path | None:
-    """Get the default source config file (Claude Desktop)."""
+    """
+    Find the default source config file.
+    
+    By default, synchromcp treats Claude Desktop as the canonical source of truth 
+    for MCP configurations. Returns the path if it exists, otherwise None.
+    """
     home = Path.home()
     for location in KNOWN_LOCATIONS:
         if location.app_name == "Claude Desktop":

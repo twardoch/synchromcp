@@ -1,4 +1,9 @@
-"""CLI interface using Fire."""
+"""
+Command-line interface for synchromcp.
+
+Provides commands to discover, inspect, and synchronize MCP server configurations
+across the system using the `fire` CLI framework and `rich` for formatting.
+"""
 
 from __future__ import annotations
 
@@ -15,7 +20,7 @@ from synchromcp.config import discover_configs, get_default_source
 from synchromcp.readers import read_config
 from synchromcp.sync import load_source, sync_configs
 
-# Configure loguru
+# Configure loguru to output cleanly to stderr
 logger.remove()
 logger.add(sys.stderr, format="{message}", level="INFO")
 
@@ -23,13 +28,17 @@ console = Console()
 
 
 class SynchroCLI:
-    """Synchronize MCP server configurations across AI apps and machines."""
+    """
+    Synchronize your MCP (Model Context Protocol) server configurations 
+    across all your AI apps and machines.
+    """
 
     def list(self, mounts: str | None = None) -> None:
-        """List all discovered MCP config files.
+        """
+        Scan the filesystem and list every known MCP config file found.
 
         Args:
-            mounts: Comma-separated list of mount points to search
+            mounts: Comma-separated list of external volume paths to search.
         """
         mount_list = mounts.split(",") if mounts else None
         configs = discover_configs(mount_list)
@@ -56,15 +65,16 @@ class SynchroCLI:
 
         if configs:
             console.print(table)
-            console.print(f"\nFound {len(configs)} config file(s)")
+            console.print(f"\nFound {len(configs)} config file(s).")
         else:
-            console.print("[yellow]No MCP config files found[/yellow]")
+            console.print("[yellow]No MCP config files found.[/yellow]")
 
     def show(self, source: str | None = None) -> None:
-        """Show MCP servers from a config file.
+        """
+        Read and display the MCP servers defined in the source config file.
 
         Args:
-            source: Path to config file (default: Claude Desktop)
+            source: Path to a specific config file. Defaults to Claude Desktop.
         """
         try:
             source_path = Path(source) if source else None
@@ -76,7 +86,7 @@ class SynchroCLI:
             output = json.dumps(config.to_dict(), indent=2)
             console.print(output)
 
-            console.print(f"\n[green]{len(config.servers)} server(s)[/green]")
+            console.print(f"\n[green]{len(config.servers)} server(s) configured.[/green]")
 
         except FileNotFoundError as e:
             console.print(f"[red]Error:[/red] {e}")
@@ -92,20 +102,21 @@ class SynchroCLI:
         mounts: str | None = None,
         dry_run: bool = False,
     ) -> None:
-        """Sync MCP configurations from source to all targets.
+        """
+        Copy MCP servers from the source file to all discovered target files.
 
         Args:
-            source: Path to source config (default: Claude Desktop)
-            targets: Comma-separated list of target paths (default: all discovered)
-            mounts: Comma-separated list of mount points for external volumes
-            dry_run: Show what would change without writing
+            source: Path to source config. Defaults to Claude Desktop.
+            targets: Comma-separated list of explicit target paths to update.
+            mounts: Comma-separated list of external mount points to search.
+            dry_run: Simulate the sync and print what would happen without writing files.
         """
         source_path = Path(source) if source else None
         target_list = targets.split(",") if targets else None
         mount_list = mounts.split(",") if mounts else None
 
         if dry_run:
-            console.print("[yellow]Dry run mode - no changes will be made[/yellow]\n")
+            console.print("[yellow]Dry run mode - no files will be modified.[/yellow]\n")
 
         results = sync_configs(
             source_path=source_path,
@@ -132,10 +143,10 @@ class SynchroCLI:
                 fail_count += 1
 
             table.add_row(
-                result.app_name,
+                str(result.app_name),
                 str(result.path),
                 status,
-                result.message,
+                str(result.message),
             )
 
         console.print(table)
@@ -144,19 +155,20 @@ class SynchroCLI:
         )
 
     def validate(self, path: str) -> None:
-        """Validate a config file.
+        """
+        Check if a file is a valid MCP configuration without syncing it.
 
         Args:
-            path: Path to config file to validate
+            path: Path to the config file to validate.
         """
         from synchromcp.config import ConfigLocation, FileType, McpKey
 
         config_path = Path(path)
         if not config_path.exists():
             console.print(f"[red]File not found:[/red] {path}")
-            sys.exit(1)
+            return
 
-        # Guess file type
+        # Infer file format from extension
         if config_path.suffix.lower() == ".toml":
             file_type = FileType.TOML
             mcp_key = McpKey.SNAKE
@@ -175,10 +187,10 @@ class SynchroCLI:
             _, config = read_config(config_path, location)
 
             if config is None:
-                console.print(f"[yellow]No MCP servers found in {path}[/yellow]")
+                console.print(f"[yellow]No valid MCP servers found in {path}.[/yellow]")
             else:
                 console.print(
-                    f"[green]Valid config with {len(config.servers)} server(s)[/green]"
+                    f"[green]Valid configuration containing {len(config.servers)} server(s).[/green]"
                 )
 
                 for name, server in config.servers.items():
@@ -191,14 +203,12 @@ class SynchroCLI:
                     console.print(f"  - {name}: {transport} {status}")
 
         except json.JSONDecodeError as e:
-            console.print(f"[red]Invalid JSON:[/red] {e}")
-            sys.exit(1)
+            console.print(f"[red]Invalid JSON syntax:[/red] {e}")
         except Exception as e:
             console.print(f"[red]Validation error:[/red] {e}")
-            sys.exit(1)
 
     def schema(self) -> None:
-        """Output the JSON schema for mcpServers."""
+        """Output the expected JSON schema for the mcpServers configuration."""
         schema = {
             "$schema": "http://json-schema.org/draft-07/schema#",
             "title": "MCP Servers Configuration",

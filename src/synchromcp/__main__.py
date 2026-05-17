@@ -1,4 +1,8 @@
-"""Main entry point for running as a module."""
+"""
+Main entry point for running the package as a module.
+
+Allows you to run the CLI using `python -m synchromcp`.
+"""
 
 from synchromcp.cli import main
 

@@ -1,4 +1,10 @@
-"""synchromcp - Synchronize MCP server configurations across AI apps and machines."""
+"""
+synchromcp - Synchronize MCP server configurations across AI apps and machines.
+
+This package provides tools to discover, read, and synchronize Model Context 
+Protocol (MCP) server configurations across different applications (like Claude 
+Desktop, Cursor, and VSCode) and different config formats (JSON and TOML).
+"""
 
 try:
     from synchromcp._version import __version__

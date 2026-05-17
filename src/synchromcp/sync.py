@@ -1,4 +1,11 @@
-"""Sync logic for MCP configurations."""
+"""
+Sync logic for MCP configurations.
+
+This module orchestrates the process of finding the source MCP configuration, 
+discovering target configuration files across the system, and writing the 
+source's `mcpServers` data into each target file while preserving the targets' 
+existing outer structure.
+"""
 
 from __future__ import annotations
 
@@ -22,7 +29,15 @@ from synchromcp.writers import write_config
 
 @dataclass
 class SyncResult:
-    """Result of a sync operation."""
+    """The outcome of a sync operation on a single target file.
+
+    Attributes:
+        path: Path to the target config file.
+        app_name: Name of the app the config belongs to.
+        success: True if the file was updated (or would be in dry-run mode).
+        message: Status message (e.g., "Updated", "Permission denied").
+        servers_count: Number of MCP servers synced to the target.
+    """
 
     path: Path
     app_name: str
@@ -32,29 +47,34 @@ class SyncResult:
 
 
 def load_source(source_path: Path | None = None) -> tuple[Path, McpServersConfig]:
-    """Load MCP servers from source config.
+    """
+    Read and parse MCP server configurations from the source file.
+
+    If no source path is provided, defaults to the Claude Desktop config.
+    Automatically determines if the file uses JSON or TOML based on the extension.
 
     Args:
-        source_path: Optional explicit source path. If None, uses default.
+        source_path: Path to the source config file. If None, uses the default.
 
     Returns:
-        Tuple of (source_path, config)
+        A tuple containing the resolved path to the source file and the parsed 
+        MCP server configuration.
 
     Raises:
-        FileNotFoundError: If source file doesn't exist
-        ValueError: If source has no valid MCP servers
+        FileNotFoundError: The source file doesn't exist or no default was found.
+        ValueError: The source file exists but contains no valid MCP servers.
     """
     if source_path is None:
         source_path = get_default_source()
         if source_path is None:
-            msg = "No default source found (Claude Desktop config)"
+            msg = "No default source found (Claude Desktop config is missing)."
             raise FileNotFoundError(msg)
 
     if not source_path.exists():
         msg = f"Source file not found: {source_path}"
         raise FileNotFoundError(msg)
 
-    # Determine file type from extension
+    # Guess format and syntax keys from the file extension.
     if source_path.suffix.lower() == ".toml":
         file_type = FileType.TOML
         mcp_key = McpKey.SNAKE
@@ -62,7 +82,7 @@ def load_source(source_path: Path | None = None) -> tuple[Path, McpServersConfig
         file_type = FileType.JSON
         mcp_key = McpKey.CAMEL
 
-    # Create a temporary location for reading
+    # Create a temporary ConfigLocation to pass to read_config
     temp_location = ConfigLocation(
         app_name="Source",
         path_template="",
@@ -72,7 +92,7 @@ def load_source(source_path: Path | None = None) -> tuple[Path, McpServersConfig
 
     _, config = read_config(source_path, temp_location)
     if config is None:
-        msg = f"No valid MCP servers found in source: {source_path}"
+        msg = f"No valid MCP servers found in source file: {source_path}"
         raise ValueError(msg)
 
     return source_path, config
@@ -84,20 +104,25 @@ def sync_configs(
     mounts: list[str] | None = None,
     dry_run: bool = False,
 ) -> list[SyncResult]:
-    """Sync MCP configurations from source to targets.
+    """
+    Synchronize MCP configurations from a source file to multiple targets.
+
+    Reads the `mcpServers` section from the source file and writes it to 
+    all discovered (or explicitly provided) target files. Target files are 
+    partially updated; non-MCP data is left untouched.
 
     Args:
         source_path: Path to source config. If None, uses Claude Desktop.
-        target_paths: Optional list of specific target paths.
-        mounts: Optional list of mount points for external volumes.
-        dry_run: If True, don't write changes.
+        target_paths: List of specific target paths to update instead of auto-discovering.
+        mounts: Mount points for external volumes (e.g., /Volumes/Backup) to search.
+        dry_run: If True, do not write changes to disk.
 
     Returns:
-        List of sync results
+        List of SyncResult objects detailing what happened to each target.
     """
     results: list[SyncResult] = []
 
-    # Load source
+    # 1. Load source configuration
     try:
         source, config = load_source(source_path)
         logger.info(f"Loaded {len(config.servers)} servers from {source}")
@@ -111,14 +136,14 @@ def sync_configs(
             )
         ]
 
-    # Discover targets
+    # 2. Discover target files
     if target_paths:
-        # Use explicit targets
+        # Use explicitly provided targets
         discovered: list[DiscoveredConfig] = []
         for target_str in target_paths:
             target_path = Path(target_str)
             if target_path.exists():
-                # Guess file type and key
+                # Infer JSON or TOML from file extension
                 if target_path.suffix.lower() == ".toml":
                     file_type = FileType.TOML
                     mcp_key = McpKey.SNAKE
@@ -139,20 +164,21 @@ def sync_configs(
                         path=target_path,
                         app_name=target_path.name,
                         success=False,
-                        message="File not found",
+                        message="File not found.",
                     )
                 )
     else:
-        # Discover all targets
+        # Auto-discover known targets based on the current system
         discovered = discover_configs(mounts)
 
-    # Filter out source from targets
+    # Exclude the source file itself from the targets list
     discovered = [t for t in discovered if t.path.resolve() != source.resolve()]
 
-    # Sync to each target
+    # 3. Synchronize data to each target
     for target in discovered:
         try:
-            # Read existing data
+            # We must read the existing target file so we can inject the new 
+            # MCP config while preserving everything else.
             data, _ = read_config(target.path, target.location)
 
             if dry_run:
@@ -161,7 +187,7 @@ def sync_configs(
                         path=target.path,
                         app_name=target.location.app_name,
                         success=True,
-                        message="Would update (dry run)",
+                        message="Would update (dry run).",
                         servers_count=len(config.servers),
                     )
                 )
@@ -172,7 +198,7 @@ def sync_configs(
                         path=target.path,
                         app_name=target.location.app_name,
                         success=True,
-                        message="Updated",
+                        message="Updated successfully.",
                         servers_count=len(config.servers),
                     )
                 )
@@ -184,7 +210,7 @@ def sync_configs(
                     path=target.path,
                     app_name=target.location.app_name,
                     success=False,
-                    message="Permission denied",
+                    message="Permission denied. Check file ownership and permissions.",
                 )
             )
             logger.warning(f"Permission denied: {target.path}")
@@ -194,7 +220,7 @@ def sync_configs(
                     path=target.path,
                     app_name=target.location.app_name,
                     success=False,
-                    message=str(e),
+                    message=f"Failed to update: {str(e)}",
                 )
             )
             logger.error(f"Error updating {target.path}: {e}")

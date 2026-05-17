@@ -1,4 +1,10 @@
-"""File readers for JSON and TOML config files."""
+"""
+File readers for JSON and TOML config files.
+
+Provides utilities to read application configuration files and extract just the 
+MCP server definitions (`mcpServers` or `mcp_servers`). It gracefully handles 
+files where the MCP configuration is deeply nested.
+"""
 
 from __future__ import annotations
 
@@ -12,14 +18,14 @@ from synchromcp.models import McpServersConfig
 
 
 def read_json(path: Path) -> dict[str, Any]:
-    """Read a JSON file and return its contents."""
+    """Read a JSON file and return its contents as a dictionary."""
     with path.open("r", encoding="utf-8") as f:
         result: dict[str, Any] = json.load(f)
         return result
 
 
 def read_toml(path: Path) -> dict[str, Any]:
-    """Read a TOML file and return its contents."""
+    """Read a TOML file and return its contents as a dictionary."""
     with path.open("rb") as f:
         return tomllib.load(f)
 
@@ -29,20 +35,21 @@ def extract_mcp_servers(
     mcp_key: McpKey,
     nested_path: list[str] | None = None,
 ) -> dict[str, Any] | None:
-    """Extract the mcpServers/mcp_servers section from config data.
+    """
+    Locate and extract the MCP servers block from a raw configuration dictionary.
 
     Args:
-        data: The full config data
-        mcp_key: The key name to look for (mcpServers or mcp_servers)
-        nested_path: Optional path to nested location
+        data: The full configuration dictionary parsed from the file.
+        mcp_key: The expected key name (`mcpServers` for JSON, `mcp_servers` for TOML).
+        nested_path: A list of keys to traverse if the MCP config isn't at the root level.
 
     Returns:
-        The MCP servers dict, or None if key not found
+        The dictionary containing the MCP servers, or None if the key isn't found.
     """
     key = mcp_key.value
 
     if nested_path:
-        # Navigate to nested location
+        # Walk down the dictionary tree using the nested path
         current = data
         for segment in nested_path:
             if isinstance(current, dict) and segment in current:
@@ -54,7 +61,7 @@ def extract_mcp_servers(
             return result
         return None
 
-    # Look for key at top level
+    # Standard case: the key is at the root of the file
     if key in data:
         result = data[key]
         return result
@@ -65,14 +72,21 @@ def read_config(
     path: Path,
     location: ConfigLocation,
 ) -> tuple[dict[str, Any], McpServersConfig | None]:
-    """Read a config file and extract MCP servers.
+    """
+    Read a configuration file from disk and parse its MCP servers.
+
+    Loads the entire file so we can preserve it later during sync, extracts the 
+    MCP section, and validates it against our Pydantic models.
 
     Args:
-        path: Path to the config file
-        location: ConfigLocation with file type and key info
+        path: Path to the configuration file on disk.
+        location: Information about the file format and expected schema structure.
 
     Returns:
-        Tuple of (full_data, parsed_mcp_servers or None if invalid/empty)
+        A tuple containing:
+        1. The raw parsed dictionary of the *entire* file.
+        2. A validated `McpServersConfig` object, or None if the file was invalid 
+           or contained no MCP servers.
     """
     if location.file_type == FileType.JSON:
         data = read_json(path)
@@ -88,5 +102,5 @@ def read_config(
         config = McpServersConfig.from_dict(mcp_data)
         return data, config
     except Exception:
-        # Invalid config, return None
+        # If the structure is invalid or corrupt, return None and fail gracefully
         return data, None

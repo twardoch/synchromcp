@@ -1,6 +1,7 @@
 """Tests for CLI interface."""
 
 from unittest.mock import MagicMock, patch
+from pathlib import Path
 
 from synchromcp.cli import SynchroCLI
 
@@ -70,7 +71,7 @@ class TestSynchroCLI:
              patch('synchromcp.cli.console.print'):
 
             mock_sync.return_value = [
-                MagicMock(success=True, message="Updated", servers_count=2)
+                MagicMock(app_name="App", path=Path("/tmp/target1.json"), success=True, message="Updated", servers_count=2)
             ]
 
             cli.sync(str(source), targets=targets_str)
@@ -78,6 +79,7 @@ class TestSynchroCLI:
             mock_sync.assert_called_once_with(
                 source_path=source,
                 target_paths=["/tmp/target1.json", "/tmp/target2.json"],
+                mounts=None,
                 dry_run=False
             )
 
@@ -91,7 +93,7 @@ class TestSynchroCLI:
              patch('synchromcp.cli.console.print'):
 
             mock_sync.return_value = [
-                MagicMock(success=True, message="Would update (dry run)", servers_count=2)
+                MagicMock(app_name="App", path=Path("/tmp/target1.json"), success=True, message="Would update (dry run)", servers_count=2)
             ]
 
             cli.sync(str(source), dry_run=True)
@@ -99,12 +101,14 @@ class TestSynchroCLI:
             mock_sync.assert_called_once_with(
                 source_path=source,
                 target_paths=None,
+                mounts=None,
                 dry_run=True
             )
 
     def test_validate_valid_file(self, tmp_path):
         """Test validate command with valid file."""
         config_file = tmp_path / "valid.json"
+        config_file.touch() # Make sure the file exists
 
         cli = SynchroCLI()
 
@@ -124,6 +128,7 @@ class TestSynchroCLI:
     def test_validate_missing_servers(self, tmp_path):
         """Test validate command with missing mcpServers."""
         config_file = tmp_path / "no_servers.json"
+        config_file.touch() # Make sure the file exists
 
         cli = SynchroCLI()
 

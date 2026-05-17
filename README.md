@@ -1,163 +1,147 @@
 # synchromcp
 
-Synchronize MCP (Model Context Protocol) server configurations across AI apps and machines.
+Keep your MCP server configurations in sync across every AI app on your machine — without copying JSON by hand.
 
-## Problem
+## The problem
 
-AI coding assistants store MCP server configs in different locations:
-* Claude Desktop: `~/Library/Application Support/Claude/claude_desktop_config.json`
-* Cursor: `~/.cursor/mcp.json`
-* VSCode extensions: scattered across `globalStorage` directories
-* Codex CLI: `~/.codex/config.toml` (different format!)
+MCP (Model Context Protocol) lets AI apps like Claude Desktop, Cursor, and VSCode extensions talk to external tools: databases, file systems, APIs. But every app stores its MCP config in a different place, and sometimes in a different format:
 
-Keeping these in sync manually is tedious and error-prone.
+- **Claude Desktop:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Cursor:** `~/.cursor/mcp.json`
+- **Codex CLI:** `~/.codex/config.toml` (TOML, not JSON!)
+- **VSCode extensions:** buried deep in `globalStorage`
 
-## Solution
+Add a new MCP server in Claude, forget to add it in Cursor, and now half your tools are missing depending on which app you're in.
+
+## The solution
+
+`synchromcp` treats one config file (Claude Desktop by default) as the source of truth and copies the `mcpServers` block to every other detected app on your system — without touching anything else in those files.
 
 ```bash
-# Sync MCP servers from Claude Desktop to all other apps
-synchromcp sync
-
-# Preview changes without writing
+# See what will change first
 synchromcp sync --dry-run
 
-# Sync to external machine mounted at /Volumes/backup
-synchromcp sync --mounts /Volumes/backup
+# Apply
+synchromcp sync
 ```
 
-## Installation
+## Install
 
 ```bash
 pip install synchromcp
-```
-
-Or with uv:
-
-```bash
+# or (recommended):
 uv tool install synchromcp
 ```
 
-## Usage
+## Commands
 
-### List discovered config files
+### `list` — show discovered config files
 
 ```bash
 synchromcp list
 ```
 
-Output:
-
 ```
-Found 8 MCP config files:
+Found 6 MCP config files:
   [source] ~/Library/Application Support/Claude/claude_desktop_config.json
   ~/.cursor/mcp.json
-  ~/.boltai/mcp.json
   ~/.codex/config.toml
+  ~/.boltai/mcp.json
   ...
 ```
 
-### Show current MCP servers
+### `show` — inspect the source config
 
 ```bash
 synchromcp show
 ```
 
-Output:
+Shows the `mcpServers` block that will be synced to targets.
 
-```json
-{
-  "filesystem": {
-    "command": "npx",
-    "args": ["-y", "@modelcontextprotocol/server-filesystem", "~/Data"]
-  },
-  "memory": {
-    "command": "npx",
-    "args": ["-y", "@modelcontextprotocol/server-memory"]
-  }
-}
-```
-
-### Sync to all targets
+### `sync` — propagate to all targets
 
 ```bash
-# Dry run first
-synchromcp sync --dry-run
-
-# Apply changes
-synchromcp sync
+synchromcp sync                          # apply changes
+synchromcp sync --dry-run                # preview without writing
+synchromcp sync --source ~/.cursor/mcp.json   # use a different source
 ```
 
-### Sync to external volumes
+### `sync --mounts` — sync to external volumes
+
+Useful for multi-machine setups: mount a drive from another machine and sync directly to it.
 
 ```bash
 synchromcp sync --mounts /Volumes/MacMini,/Volumes/Laptop
 ```
 
-This syncs to config files on mounted external drives, useful for keeping multiple machines in sync.
-
-### Use a different source
-
-```bash
-synchromcp sync --source ~/.cursor/mcp.json
-```
-
-### Validate a config file
+### `validate` — check a config file
 
 ```bash
 synchromcp validate ~/.boltai/mcp.json
 ```
 
-## Supported Apps
+## Supported apps
 
 | App | macOS | Windows | Linux |
-|-----|-------|---------|-------|
+|-----|:-----:|:-------:|:-----:|
 | Claude Desktop | Y | Y | Y |
 | Claude Code | Y | Y | Y |
 | Cursor | Y | Y | Y |
-| BoltAI | Y | - | - |
+| BoltAI | Y | — | — |
 | Gemini CLI | Y | Y | Y |
 | Codex CLI | Y | Y | Y |
 | Jan | Y | Y | Y |
 | VSCode Kilo Code | Y | Y | Y |
 | VSCode Roo Code | Y | Y | Y |
 
-## How It Works
-
-1. Discovers all MCP config files on your system
-2. Reads the source config (default: Claude Desktop)
-3. Validates the `mcpServers` section
-4. Updates only the `mcpServers` section in each target file
-5. Preserves all other data in target files
-
-### JSON vs TOML
+## JSON vs TOML
 
 Most apps use JSON with a `mcpServers` key:
 
 ```json
 {
   "mcpServers": {
-    "server-name": { "command": "...", "args": [...] }
+    "my-server": { "command": "npx", "args": ["-y", "@my/server"] }
   }
 }
 ```
 
-Codex CLI uses TOML with a `mcp_servers` key:
+Codex CLI uses TOML with a `mcp_servers` key (snake_case):
 
 ```toml
-[mcp_servers.server-name]
-command = "..."
-args = [...]
+[mcp_servers.my-server]
+command = "npx"
+args = ["-y", "@my/server"]
 ```
 
-synchromcp handles the conversion automatically.
+`synchromcp` translates automatically between JSON and TOML, and between `mcpServers` and `mcp_servers` key conventions.
+
+## How it works
+
+1. Reads the source config (`mcpServers` section only).
+2. Discovers all known target config files on the current system.
+3. For each target: reads the existing file, replaces only the `mcpServers` (or `mcp_servers`) section, writes the file back. All other data in the target is preserved.
+
+Targets that don't exist yet are skipped silently.
+
+## Architecture
+
+```
+src/synchromcp/
+├── config.py     # ConfigLocation definitions for each app + OS, discovery logic
+├── models.py     # McpServer and McpServersConfig Pydantic models
+├── readers.py    # JSON and TOML config readers
+├── writers.py    # JSON and TOML config writers (partial update, preserves other keys)
+└── sync.py       # Orchestration: load source → discover targets → write each target
+```
 
 ## Development
 
 ```bash
-git clone https://github.com/twardoch/synchromcp.git
+git clone https://github.com/twardoch/synchromcp
 cd synchromcp
 uv venv && uv pip install -e ".[dev]"
-pytest
+pytest -xvs
 ```
 
 ## License
