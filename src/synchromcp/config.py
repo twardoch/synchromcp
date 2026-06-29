@@ -88,25 +88,49 @@ class ConfigLocation:
     def _expand_for_base(self, base: Path, home: Path) -> Path | None:
         """
         Generate a path by injecting OS-specific directories into the template.
-        
-        Handles macOS (`Library/Application Support`), Windows (`AppData/Roaming`), 
-        and Linux (`.config`).
+
+        Each path template uses three placeholders:
+        - ``{home}``    — the user's home directory (or mount-point root when scanning
+                          external drives; always equals ``base``)
+        - ``{appdata}`` — the platform convention for per-user application data:
+                            macOS  → ``~/Library/Application Support``
+                            Windows → ``%APPDATA%`` (usually ``AppData\\Roaming``);
+                                      falls back to a relative path on external mounts
+                                      because ``%APPDATA%`` always points at the *local*
+                                      user, not the mounted user's directory
+                            Linux  → ``~/.config``
+        - ``{config}``  — identical to ``{appdata}`` on Windows and Linux; on macOS
+                          it is ``~/.config`` (separate from Application Support) so
+                          that apps following XDG conventions on macOS are also found
+
+        Returns None if the template uses an unrecognised placeholder (KeyError),
+        which prevents a hard crash when new placeholders are added later.
         """
         template = self.path_template
 
-        # Platform-specific replacements
-        system = platform.system()
+        # Detect the host OS once per expansion call.
+        system: str = platform.system()
 
         if system == "Darwin":  # macOS
-            appdata = base / "Library" / "Application Support"
-            config = base / ".config"
+            # macOS stores GUI-app data under ~/Library/Application Support.
+            appdata: Path = base / "Library" / "Application Support"
+            # Some CLI tools respect XDG on macOS and use ~/.config instead.
+            config: Path = base / ".config"
         elif system == "Windows":
-            appdata = Path(os.environ.get("APPDATA", base / "AppData" / "Roaming"))
-            if base != home:
-                # When searching an external mount on Windows, fallback to a standard structure
+            # On the *local* machine we prefer the real %APPDATA% path so we
+            # honour roaming profiles and custom APPDATA redirections.
+            # On external mounts we cannot use the local %APPDATA% value because
+            # it points at the *local* user, so we build a conventional path
+            # relative to the mount root instead.
+            if base == home:
+                appdata = Path(os.environ.get("APPDATA", str(base / "AppData" / "Roaming")))
+            else:
                 appdata = base / "AppData" / "Roaming"
-            config = appdata
-        else:  # Linux
+            config = appdata  # Windows has no XDG-style ~/.config
+        else:  # Linux and other POSIX systems
+            # Linux follows XDG Base Directory Specification: app data goes in
+            # ~/.config (or $XDG_CONFIG_HOME, which we don't chase here because
+            # the template paths already embed the conventional default).
             appdata = base / ".config"
             config = base / ".config"
 
@@ -118,6 +142,8 @@ class ConfigLocation:
             )
             return Path(path_str).expanduser()
         except KeyError:
+            # Template contains an unknown placeholder — skip gracefully rather
+            # than crashing so that future template additions don't break old code.
             return None
 
 

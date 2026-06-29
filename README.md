@@ -28,10 +28,13 @@ synchromcp sync
 ## Install
 
 ```bash
-pip install synchromcp
+pip install mcp-synchro
 # or (recommended):
-uv tool install synchromcp
+uv tool install mcp-synchro
 ```
+
+> **Note:** the PyPI package name is `mcp-synchro`. The repository and
+> internal module name remain `synchromcp`.
 
 ## Commands
 

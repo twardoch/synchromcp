@@ -9,6 +9,8 @@ existing outer structure.
 
 from __future__ import annotations
 
+import json
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -90,7 +92,19 @@ def load_source(source_path: Path | None = None) -> tuple[Path, McpServersConfig
         mcp_key=mcp_key,
     )
 
-    _, config = read_config(source_path, temp_location)
+    # Catch parse errors explicitly so the user gets a readable message
+    # rather than a raw json.JSONDecodeError / tomllib.TOMLDecodeError traceback.
+    try:
+        _, config = read_config(source_path, temp_location)
+    except json.JSONDecodeError as e:
+        raise ValueError(
+            f"Source config '{source_path}' has invalid JSON syntax — {e}"
+        ) from e
+    except tomllib.TOMLDecodeError as e:
+        raise ValueError(
+            f"Source config '{source_path}' has invalid TOML syntax — {e}"
+        ) from e
+
     if config is None:
         msg = f"No valid MCP servers found in source file: {source_path}"
         raise ValueError(msg)

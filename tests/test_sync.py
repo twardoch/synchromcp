@@ -394,3 +394,21 @@ TEST = "value"
 
         with pytest.raises(FileNotFoundError, match="No default source found"):
             load_source(None)
+
+    def test_load_source_malformed_json_aborts_with_clear_message(self, tmp_path):
+        """Malformed JSON source must raise ValueError with 'invalid JSON' in the message."""
+        source_file = tmp_path / "bad.json"
+        # Deliberately broken JSON: missing closing brace and unquoted key
+        source_file.write_text("{not valid json at all")
+
+        with pytest.raises(ValueError, match="invalid JSON"):
+            load_source(source_file)
+
+    def test_load_source_malformed_toml_aborts_with_clear_message(self, tmp_path):
+        """Malformed TOML source must raise ValueError with 'invalid TOML' in the message."""
+        source_file = tmp_path / "bad.toml"
+        # Deliberately broken TOML: invalid inline value
+        source_file.write_text("[mcp_servers\nbroken = @#$\n")
+
+        with pytest.raises(ValueError, match="invalid TOML"):
+            load_source(source_file)

@@ -41,6 +41,13 @@ def update_mcp_servers(
     """
     Inject the new MCP server configuration into an existing config dictionary.
 
+    We intentionally copy *only* the `mcpServers` (or `mcp_servers`) block and
+    leave every other key in the target file untouched. Apps like Claude Desktop,
+    Cursor, and VSCode extensions store unrelated user settings — themes, keybindings,
+    telemetry preferences, etc. — in the same config file. Overwriting the whole
+    file would silently destroy those settings, which is exactly the class of bug
+    that prompted building synchromcp in the first place.
+
     Args:
         data: The full config data (e.g., from a VSCode settings.json file).
         mcp_config: The new MCP servers to inject.
