@@ -4,63 +4,63 @@
 
 A Python CLI tool that synchronizes MCP (Model Context Protocol) server configurations between different AI apps and across machines.
 
----
+______________________________________________________________________
 
 ## 1. MCP Config File Locations
 
 ### 1.1 macOS
 
-| App | Path |
-|-----|------|
-| Claude Desktop | `~/Library/Application Support/Claude/claude_desktop_config.json` |
-| Claude Code (user) | `~/.claude.json` |
-| Claude Code (project) | `./.mcp.json` |
-| Cursor | `~/.cursor/mcp.json` |
-| BoltAI | `~/.boltai/mcp.json` |
-| Gemini CLI | `~/.gemini/settings.json` |
-| Codex CLI | `~/.codex/config.toml` |
-| Jan | `~/jan/mcp_config.json` |
-| Factory | `~/.factory/mcp.json` |
-| Void Editor | `~/.void-editor/mcp.json` |
-| llxprt | `~/.llxprt/settings.json` |
-| Qwen | `~/.qwen/settings.json` |
-| Antigravity/Gemini | `~/.gemini/antigravity/mcp_config.json` |
-| VSCode Kilo Code | `~/Library/Application Support/Code/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json` |
-| VSCode Roo Code | `~/Library/Application Support/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` |
-| VSCode Insiders Kilo | `~/Library/Application Support/Code - Insiders/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json` |
-| VSCode Insiders Roo | `~/Library/Application Support/Code - Insiders/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` |
-| Cursor Kilo Code | `~/Library/Application Support/Cursor/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json` |
-| Cursor Roo Code | `~/Library/Application Support/Cursor/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` |
-| Antigravity Kilo | `~/Library/Application Support/Antigravity/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json` |
-| Antigravity Roo | `~/Library/Application Support/Antigravity/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` |
+| App                   | Path                                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Claude Desktop        | `~/Library/Application Support/Claude/claude_desktop_config.json`                                                        |
+| Claude Code (user)    | `~/.claude.json`                                                                                                         |
+| Claude Code (project) | `./.mcp.json`                                                                                                            |
+| Cursor                | `~/.cursor/mcp.json`                                                                                                     |
+| BoltAI                | `~/.boltai/mcp.json`                                                                                                     |
+| Gemini CLI            | `~/.gemini/settings.json`                                                                                                |
+| Codex CLI             | `~/.codex/config.toml`                                                                                                   |
+| Jan                   | `~/jan/mcp_config.json`                                                                                                  |
+| Factory               | `~/.factory/mcp.json`                                                                                                    |
+| Void Editor           | `~/.void-editor/mcp.json`                                                                                                |
+| llxprt                | `~/.llxprt/settings.json`                                                                                                |
+| Qwen                  | `~/.qwen/settings.json`                                                                                                  |
+| Antigravity/Gemini    | `~/.gemini/antigravity/mcp_config.json`                                                                                  |
+| VSCode Kilo Code      | `~/Library/Application Support/Code/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json`                    |
+| VSCode Roo Code       | `~/Library/Application Support/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json`            |
+| VSCode Insiders Kilo  | `~/Library/Application Support/Code - Insiders/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json`         |
+| VSCode Insiders Roo   | `~/Library/Application Support/Code - Insiders/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` |
+| Cursor Kilo Code      | `~/Library/Application Support/Cursor/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json`                  |
+| Cursor Roo Code       | `~/Library/Application Support/Cursor/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json`          |
+| Antigravity Kilo      | `~/Library/Application Support/Antigravity/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json`             |
+| Antigravity Roo       | `~/Library/Application Support/Antigravity/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json`     |
 
 ### 1.2 Windows
 
-| App | Path |
-|-----|------|
-| Claude Desktop | `%APPDATA%\Claude\claude_desktop_config.json` |
-| Claude Code (user) | `%USERPROFILE%\.claude.json` |
-| Cursor | `%USERPROFILE%\.cursor\mcp.json` |
-| BoltAI | `%USERPROFILE%\.boltai\mcp.json` |
-| Gemini CLI | `%USERPROFILE%\.gemini\settings.json` |
-| Codex CLI | `%USERPROFILE%\.codex\config.toml` |
-| Jan | `%USERPROFILE%\jan\mcp_config.json` |
-| VSCode Kilo Code | `%APPDATA%\Code\User\globalStorage\kilocode.kilo-code\settings\mcp_settings.json` |
-| VSCode Roo Code | `%APPDATA%\Code\User\globalStorage\rooveterinaryinc.roo-cline\settings\mcp_settings.json` |
+| App                | Path                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| Claude Desktop     | `%APPDATA%\Claude\claude_desktop_config.json`                                             |
+| Claude Code (user) | `%USERPROFILE%\.claude.json`                                                              |
+| Cursor             | `%USERPROFILE%\.cursor\mcp.json`                                                          |
+| BoltAI             | `%USERPROFILE%\.boltai\mcp.json`                                                          |
+| Gemini CLI         | `%USERPROFILE%\.gemini\settings.json`                                                     |
+| Codex CLI          | `%USERPROFILE%\.codex\config.toml`                                                        |
+| Jan                | `%USERPROFILE%\jan\mcp_config.json`                                                       |
+| VSCode Kilo Code   | `%APPDATA%\Code\User\globalStorage\kilocode.kilo-code\settings\mcp_settings.json`         |
+| VSCode Roo Code    | `%APPDATA%\Code\User\globalStorage\rooveterinaryinc.roo-cline\settings\mcp_settings.json` |
 
 ### 1.3 Linux
 
-| App | Path |
-|-----|------|
-| Claude Desktop | `~/.config/Claude/claude_desktop_config.json` |
-| Claude Code (user) | `~/.claude.json` |
-| Cursor | `~/.cursor/mcp.json` |
-| Gemini CLI | `~/.gemini/settings.json` |
-| Codex CLI | `~/.codex/config.toml` |
-| VSCode Kilo Code | `~/.config/Code/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json` |
-| VSCode Roo Code | `~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` |
+| App                | Path                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| Claude Desktop     | `~/.config/Claude/claude_desktop_config.json`                                             |
+| Claude Code (user) | `~/.claude.json`                                                                          |
+| Cursor             | `~/.cursor/mcp.json`                                                                      |
+| Gemini CLI         | `~/.gemini/settings.json`                                                                 |
+| Codex CLI          | `~/.codex/config.toml`                                                                    |
+| VSCode Kilo Code   | `~/.config/Code/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json`         |
+| VSCode Roo Code    | `~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` |
 
----
+______________________________________________________________________
 
 ## 2. Unified mcpServers Schema
 
@@ -150,21 +150,21 @@ A Python CLI tool that synchronizes MCP (Model Context Protocol) server configur
 
 ### 2.2 Field Mapping by App
 
-| Field | Claude | Cursor | Cline/Roo | Kilo | Gemini | Codex | BoltAI |
-|-------|--------|--------|-----------|------|--------|-------|--------|
-| command | Y | Y | Y | Y | Y | Y | Y |
-| args | Y | Y | Y | Y | Y | Y | Y |
-| env | Y | Y | Y | Y | Y | Y | Y |
-| cwd | - | - | - | - | - | Y | - |
-| url | - | Y | Y | Y | Y | Y | - |
-| type | - | Y | Y | Y | - | - | - |
-| disabled | - | Y | Y | Y | - | - | - |
-| alwaysAllow | - | - | Y | Y | - | - | - |
-| trust | - | - | - | - | Y | - | - |
-| bearerTokenEnvVar | - | - | - | - | - | Y | - |
-| httpHeaders | - | - | - | - | - | Y | - |
+| Field             | Claude | Cursor | Cline/Roo | Kilo | Gemini | Codex | BoltAI |
+| ----------------- | ------ | ------ | --------- | ---- | ------ | ----- | ------ |
+| command           | Y      | Y      | Y         | Y    | Y      | Y     | Y      |
+| args              | Y      | Y      | Y         | Y    | Y      | Y     | Y      |
+| env               | Y      | Y      | Y         | Y    | Y      | Y     | Y      |
+| cwd               | -      | -      | -         | -    | -      | Y     | -      |
+| url               | -      | Y      | Y         | Y    | Y      | Y     | -      |
+| type              | -      | Y      | Y         | Y    | -      | -     | -      |
+| disabled          | -      | Y      | Y         | Y    | -      | -     | -      |
+| alwaysAllow       | -      | -      | Y         | Y    | -      | -     | -      |
+| trust             | -      | -      | -         | -    | Y      | -     | -      |
+| bearerTokenEnvVar | -      | -      | -         | -    | -      | Y     | -      |
+| httpHeaders       | -      | -      | -         | -    | -      | Y     | -      |
 
----
+______________________________________________________________________
 
 ## 3. Config File Structures
 
@@ -207,7 +207,7 @@ args = ["-y", "@pkg/server"]
 url = "https://example.com/mcp"
 ```
 
----
+______________________________________________________________________
 
 ## 4. Package Architecture
 
@@ -242,30 +242,30 @@ synchromcp/
 
 ### 4.2 Dependencies
 
-| Package | Purpose |
-|---------|---------|
-| fire | CLI framework |
-| pydantic | Data validation and models |
-| tomli | TOML reading (Python 3.11+ has tomllib) |
-| tomli-w | TOML writing |
-| rich | Pretty console output |
-| loguru | Logging |
+| Package  | Purpose                                 |
+| -------- | --------------------------------------- |
+| fire     | CLI framework                           |
+| pydantic | Data validation and models              |
+| tomli    | TOML reading (Python 3.11+ has tomllib) |
+| tomli-w  | TOML writing                            |
+| rich     | Pretty console output                   |
+| loguru   | Logging                                 |
 
 ### 4.3 Key Design Decisions
 
 1. **Preserve existing data**: When updating config files, only modify the `mcpServers` section. All other keys remain untouched.
 
-2. **Platform detection**: Auto-detect OS and use appropriate paths. Support `--mounts` for external volumes.
+1. **Platform detection**: Auto-detect OS and use appropriate paths. Support `--mounts` for external volumes.
 
-3. **Parent source**: Default to Claude Desktop config as the source of truth. Override with `--source`.
+1. **Parent source**: Default to Claude Desktop config as the source of truth. Override with `--source`.
 
-4. **Validation**: Parse and validate mcpServers using Pydantic before syncing.
+1. **Validation**: Parse and validate mcpServers using Pydantic before syncing.
 
-5. **Dry run**: Support `--dry-run` to preview changes without writing.
+1. **Dry run**: Support `--dry-run` to preview changes without writing.
 
-6. **TOML handling**: The TOML format uses `mcp_servers` (underscore) instead of `mcpServers` (camelCase). Convert appropriately.
+1. **TOML handling**: The TOML format uses `mcp_servers` (underscore) instead of `mcpServers` (camelCase). Convert appropriately.
 
----
+______________________________________________________________________
 
 ## 5. CLI Interface
 
@@ -290,42 +290,42 @@ synchromcp schema
 
 ### 5.2 Options
 
-| Option | Description |
-|--------|-------------|
-| `--source` | Path to source config file (default: Claude Desktop) |
+| Option      | Description                                                    |
+| ----------- | -------------------------------------------------------------- |
+| `--source`  | Path to source config file (default: Claude Desktop)           |
 | `--targets` | Comma-separated list of target paths (default: all discovered) |
-| `--mounts` | Comma-separated list of mount points for external volumes |
-| `--dry-run` | Show what would change without writing |
-| `--verbose` | Enable verbose output |
-| `--format` | Output format: text, json, yaml |
+| `--mounts`  | Comma-separated list of mount points for external volumes      |
+| `--dry-run` | Show what would change without writing                         |
+| `--verbose` | Enable verbose output                                          |
+| `--format`  | Output format: text, json, yaml                                |
 
----
+______________________________________________________________________
 
 ## 6. Implementation Plan
 
 ### Phase 1: Core Infrastructure
 
 1. Set up project with hatch and hatch-vcs
-2. Define Pydantic models for mcpServers
-3. Implement config file discovery
-4. Implement JSON reader/writer (preserving other data)
-5. Implement TOML reader/writer (preserving other data)
+1. Define Pydantic models for mcpServers
+1. Implement config file discovery
+1. Implement JSON reader/writer (preserving other data)
+1. Implement TOML reader/writer (preserving other data)
 
 ### Phase 2: CLI and Sync
 
 1. Implement Fire CLI with list, show, validate commands
-2. Implement sync command
-3. Add --mounts support for external volumes
-4. Add --dry-run support
+1. Implement sync command
+1. Add --mounts support for external volumes
+1. Add --dry-run support
 
 ### Phase 3: Testing and Polish
 
 1. Write comprehensive tests
-2. Add GitHub Actions for CI/CD
-3. Add git-tag-based versioning
-4. Write documentation
+1. Add GitHub Actions for CI/CD
+1. Add git-tag-based versioning
+1. Write documentation
 
----
+______________________________________________________________________
 
 ## 7. Sync Algorithm
 
@@ -342,17 +342,17 @@ synchromcp schema
 5. Report summary of changes
 ```
 
----
+______________________________________________________________________
 
 ## 8. Error Handling
 
 1. **Missing source file**: Error with helpful message
-2. **Invalid JSON/TOML**: Error with parse location
-3. **Invalid mcpServers data**: Validation error with field details
-4. **Permission denied**: Warning, skip file, continue
-5. **Mount not found**: Warning, continue with available files
+1. **Invalid JSON/TOML**: Error with parse location
+1. **Invalid mcpServers data**: Validation error with field details
+1. **Permission denied**: Warning, skip file, continue
+1. **Mount not found**: Warning, continue with available files
 
----
+______________________________________________________________________
 
 ## 9. Future Considerations (Out of Scope)
 

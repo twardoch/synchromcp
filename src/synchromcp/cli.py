@@ -29,7 +29,7 @@ console = Console()
 
 class SynchroCLI:
     """
-    Synchronize your MCP (Model Context Protocol) server configurations 
+    Synchronize your MCP (Model Context Protocol) server configurations
     across all your AI apps and machines.
     """
 
@@ -86,7 +86,9 @@ class SynchroCLI:
             output = json.dumps(config.to_dict(), indent=2)
             console.print(output)
 
-            console.print(f"\n[green]{len(config.servers)} server(s) configured.[/green]")
+            console.print(
+                f"\n[green]{len(config.servers)} server(s) configured.[/green]"
+            )
 
         except FileNotFoundError as e:
             console.print(f"[red]Error:[/red] {e}")
@@ -116,7 +118,9 @@ class SynchroCLI:
         mount_list = mounts.split(",") if mounts else None
 
         if dry_run:
-            console.print("[yellow]Dry run mode - no files will be modified.[/yellow]\n")
+            console.print(
+                "[yellow]Dry run mode - no files will be modified.[/yellow]\n"
+            )
 
         results = sync_configs(
             source_path=source_path,

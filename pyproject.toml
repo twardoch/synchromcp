@@ -12,34 +12,34 @@ requires-python = ">=3.11"
 authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
 keywords = ["mcp", "model-context-protocol", "claude", "cursor", "ai", "sync"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
-    "Environment :: Console",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Topic :: Software Development :: Libraries :: Python Modules",
-    "Topic :: Utilities",
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Utilities",
 ]
 dependencies = [
-    "fire>=0.5.0",
-    "pydantic>=2.0.0",
-    "tomli>=2.0.0;python_version<'3.11'",
-    "tomli-w>=1.0.0",
-    "rich>=13.0.0",
-    "loguru>=0.7.0",
+  "fire>=0.5.0",
+  "pydantic>=2.0.0",
+  "tomli>=2.0.0;python_version<'3.11'",
+  "tomli-w>=1.0.0",
+  "rich>=13.0.0",
+  "loguru>=0.7.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.0.0",
-    "pytest-cov>=4.0.0",
-    "ruff>=0.4.0",
-    "mypy>=1.10.0",
-    "zensical>=0.0.10",
+  "pytest>=8.0.0",
+  "pytest-cov>=4.0.0",
+  "ruff>=0.4.0",
+  "mypy>=1.10.0",
+  "zensical>=0.0.10",
 ]
 
 [project.scripts]
@@ -67,15 +67,15 @@ exclude = ["src/synchromcp/_version.py"]
 
 [tool.ruff.lint]
 select = [
-    "E",   # pycodestyle errors
-    "W",   # pycodestyle warnings
-    "F",   # pyflakes
-    "I",   # isort
-    "B",   # flake8-bugbear
-    "UP",  # pyupgrade
-    "RUF", # ruff-specific
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "B",   # flake8-bugbear
+  "UP",  # pyupgrade
+  "RUF", # ruff-specific
 ]
-ignore = ["E501"]  # line too long (handled by formatter)
+ignore = ["E501"] # line too long (handled by formatter)
 
 [tool.mypy]
 python_version = "3.11"

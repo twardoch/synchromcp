@@ -52,8 +52,8 @@ class McpServer(BaseModel):
     def validate_transport(self) -> McpServer:
         """
         Verify the server has a valid transport definition.
-        
-        A server must define either how to run a local process (`command`) 
+
+        A server must define either how to run a local process (`command`)
         or where to connect over the network (`url`).
         """
         if not self.command and not self.url:
@@ -66,7 +66,7 @@ class McpServer(BaseModel):
     def ensure_args_list(cls, v: Any) -> list[str] | None:
         """
         Ensure `args` is always a list of strings.
-        
+
         Some apps allow providing a single string argument. We normalize this
         to a list so the data structure is consistent.
         """
@@ -79,7 +79,7 @@ class McpServer(BaseModel):
     def is_disabled(self) -> bool:
         """
         Check if the server is disabled.
-        
+
         Different apps use different flags (`enabled: false` vs `disabled: true`).
         This normalizes the check.
         """

@@ -22,23 +22,24 @@ class TestSynchroCLI:
                     file_type=FileType.JSON,
                     mcp_key=McpKey.CAMEL,
                 ),
-                path=tmp_path / "config1.json"
+                path=tmp_path / "config1.json",
             )
         ]
 
         cli = SynchroCLI()
 
-        with patch('synchromcp.cli.discover_configs', return_value=mock_configs), \
-             patch('synchromcp.cli.get_default_source', return_value=None), \
-             patch('synchromcp.cli.console.print') as mock_print:
-
+        with (
+            patch("synchromcp.cli.discover_configs", return_value=mock_configs),
+            patch("synchromcp.cli.get_default_source", return_value=None),
+            patch("synchromcp.cli.console.print") as mock_print,
+        ):
             cli.list()
 
             # Verify console.print was called with a table and summary
             assert mock_print.call_count >= 1
             # First call should be the table
             table_call = mock_print.call_args_list[0][0][0]
-            assert hasattr(table_call, 'title')  # Should be a Table object
+            assert hasattr(table_call, "title")  # Should be a Table object
 
     def test_show_valid_config(self, tmp_path):
         """Test show command with valid config."""
@@ -46,14 +47,16 @@ class TestSynchroCLI:
 
         cli = SynchroCLI()
 
-        with patch('synchromcp.cli.load_source') as mock_load_source, \
-             patch('synchromcp.cli.console.print'):
-
+        with (
+            patch("synchromcp.cli.load_source") as mock_load_source,
+            patch("synchromcp.cli.console.print"),
+        ):
             # Mock real server objects properly
             from synchromcp.models import McpServer, McpServersConfig
-            mock_config = McpServersConfig(servers={
-                "server1": McpServer(command="npx", args=["-y", "pkg"])
-            })
+
+            mock_config = McpServersConfig(
+                servers={"server1": McpServer(command="npx", args=["-y", "pkg"])}
+            )
             mock_load_source.return_value = (config_file, mock_config)
 
             cli.show(str(config_file))
@@ -67,11 +70,18 @@ class TestSynchroCLI:
 
         cli = SynchroCLI()
 
-        with patch('synchromcp.cli.sync_configs') as mock_sync, \
-             patch('synchromcp.cli.console.print'):
-
+        with (
+            patch("synchromcp.cli.sync_configs") as mock_sync,
+            patch("synchromcp.cli.console.print"),
+        ):
             mock_sync.return_value = [
-                MagicMock(app_name="App", path=Path("/tmp/target1.json"), success=True, message="Updated", servers_count=2)
+                MagicMock(
+                    app_name="App",
+                    path=Path("/tmp/target1.json"),
+                    success=True,
+                    message="Updated",
+                    servers_count=2,
+                )
             ]
 
             cli.sync(str(source), targets=targets_str)
@@ -80,7 +90,7 @@ class TestSynchroCLI:
                 source_path=source,
                 target_paths=["/tmp/target1.json", "/tmp/target2.json"],
                 mounts=None,
-                dry_run=False
+                dry_run=False,
             )
 
     def test_sync_with_dry_run(self, tmp_path):
@@ -89,36 +99,42 @@ class TestSynchroCLI:
 
         cli = SynchroCLI()
 
-        with patch('synchromcp.cli.sync_configs') as mock_sync, \
-             patch('synchromcp.cli.console.print'):
-
+        with (
+            patch("synchromcp.cli.sync_configs") as mock_sync,
+            patch("synchromcp.cli.console.print"),
+        ):
             mock_sync.return_value = [
-                MagicMock(app_name="App", path=Path("/tmp/target1.json"), success=True, message="Would update (dry run)", servers_count=2)
+                MagicMock(
+                    app_name="App",
+                    path=Path("/tmp/target1.json"),
+                    success=True,
+                    message="Would update (dry run)",
+                    servers_count=2,
+                )
             ]
 
             cli.sync(str(source), dry_run=True)
 
             mock_sync.assert_called_once_with(
-                source_path=source,
-                target_paths=None,
-                mounts=None,
-                dry_run=True
+                source_path=source, target_paths=None, mounts=None, dry_run=True
             )
 
     def test_validate_valid_file(self, tmp_path):
         """Test validate command with valid file."""
         config_file = tmp_path / "valid.json"
-        config_file.touch() # Make sure the file exists
+        config_file.touch()  # Make sure the file exists
 
         cli = SynchroCLI()
 
-        with patch('synchromcp.cli.read_config') as mock_read, \
-             patch('synchromcp.cli.console.print'):
-
+        with (
+            patch("synchromcp.cli.read_config") as mock_read,
+            patch("synchromcp.cli.console.print"),
+        ):
             from synchromcp.models import McpServer, McpServersConfig
-            mock_config = McpServersConfig(servers={
-                "server1": McpServer(command="test", args=["arg1"])
-            })
+
+            mock_config = McpServersConfig(
+                servers={"server1": McpServer(command="test", args=["arg1"])}
+            )
             mock_read.return_value = (MagicMock(), mock_config)
 
             cli.validate(str(config_file))
@@ -128,13 +144,14 @@ class TestSynchroCLI:
     def test_validate_missing_servers(self, tmp_path):
         """Test validate command with missing mcpServers."""
         config_file = tmp_path / "no_servers.json"
-        config_file.touch() # Make sure the file exists
+        config_file.touch()  # Make sure the file exists
 
         cli = SynchroCLI()
 
-        with patch('synchromcp.cli.read_config') as mock_read, \
-             patch('synchromcp.cli.console.print') as mock_print:
-
+        with (
+            patch("synchromcp.cli.read_config") as mock_read,
+            patch("synchromcp.cli.console.print") as mock_print,
+        ):
             mock_read.return_value = (MagicMock(), None)
 
             cli.validate(str(config_file))

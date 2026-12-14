@@ -4,7 +4,7 @@
 
 This chapter provides comprehensive guidance for developing custom Model Context Protocol servers. Whether you're building a simple tool wrapper or a complex enterprise integration, understanding the MCP development patterns, best practices, and deployment strategies is essential. We'll cover the Python SDK patterns with FastMCP, Node.js/TypeScript server development, testing strategies, and community contribution guidelines.
 
----
+______________________________________________________________________
 
 ## 1. Python SDK Patterns and FastMCP Framework
 
@@ -43,6 +43,7 @@ if __name__ == "__main__":
 ### 1.2 Core Server Structure
 
 #### Basic Server Architecture
+
 ```python
 # my_server.py
 from mcp.server.fastmcp import FastMCP
@@ -160,6 +161,7 @@ if __name__ == "__main__":
 ### 1.3 Advanced FastMCP Features
 
 #### Custom Error Handling
+
 ```python
 from mcp.server.fastmcp import FastMCP
 from mcp.server.models import ToolCallResult, ToolCallError
@@ -197,6 +199,7 @@ def perform_operation(param: str) -> str:
 ```
 
 #### Streaming Responses
+
 ```python
 from mcp.server.fastmcp import FastMCP
 
@@ -225,6 +228,7 @@ async def stream_large_file(file_path: str) -> str:
 ```
 
 #### Resource Subscriptions
+
 ```python
 from mcp.server.fastmcp import FastMCP
 
@@ -253,13 +257,14 @@ async def notify_config_changes():
     )
 ```
 
----
+______________________________________________________________________
 
 ## 2. Node.js/TypeScript Server Development
 
 ### 2.1 TypeScript Server Setup
 
 #### Project Structure
+
 ```
 my-mcp-server/
 ├── src/
@@ -275,6 +280,7 @@ my-mcp-server/
 ```
 
 #### Basic TypeScript Server
+
 ```typescript
 // src/index.ts
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -386,6 +392,7 @@ main().catch(console.error);
 ```
 
 #### Advanced TypeScript Patterns
+
 ```typescript
 // src/tools/dataProcessor.ts
 import { z } from "zod";
@@ -447,13 +454,14 @@ export class JSONProcessor implements DataProcessor {
 }
 ```
 
----
+______________________________________________________________________
 
 ## 3. Server Testing and Validation Strategies
 
 ### 3.1 Unit Testing Patterns
 
 #### Python Server Testing
+
 ```python
 # test_my_server.py
 import pytest
@@ -508,6 +516,7 @@ class TestMyCustomMCPServer:
 ```
 
 #### Integration Testing with MCP Client
+
 ```python
 # test_integration.py
 import asyncio
@@ -552,6 +561,7 @@ if __name__ == "__main__":
 ### 3.2 TypeScript Server Testing
 
 #### Unit Tests with Jest
+
 ```typescript
 // tests/dataProcessor.test.ts
 import { JSONProcessor } from '../src/tools/dataProcessor';
@@ -610,6 +620,7 @@ describe('JSONProcessor', () => {
 ```
 
 #### End-to-End Testing
+
 ```typescript
 // tests/e2e/server.test.ts
 import { spawn, ChildProcess } from 'child_process';
@@ -664,13 +675,14 @@ describe('MCP Server E2E', () => {
 });
 ```
 
----
+______________________________________________________________________
 
 ## 4. Publishing and Distribution Workflows
 
 ### 4.1 Python Package Publishing
 
 #### pyproject.toml Configuration
+
 ```toml
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
@@ -726,6 +738,7 @@ packages = ["src/my_mcp_server"]
 ```
 
 #### CLI Script for Easy Installation
+
 ```python
 # src/my_mcp_server/cli.py
 import argparse
@@ -757,6 +770,7 @@ if __name__ == "__main__":
 ### 4.2 Node.js Package Publishing
 
 #### package.json Configuration
+
 ```json
 {
   "name": "@username/my-mcp-server",
@@ -812,13 +826,14 @@ if __name__ == "__main__":
 }
 ```
 
----
+______________________________________________________________________
 
 ## 5. Community Contribution Guidelines
 
 ### 5.1 Open Source Best Practices
 
 #### Repository Structure and Documentation
+
 ```
 awesome-mcp-server/
 ├── .github/
@@ -842,7 +857,8 @@ awesome-mcp-server/
 ```
 
 #### CONTRIBUTING.md Template
-```markdown
+
+````markdown
 # Contributing to My MCP Server
 
 Thank you for your interest in contributing! This document provides guidelines for contributing to this project.
@@ -853,22 +869,24 @@ Thank you for your interest in contributing! This document provides guidelines f
    ```bash
    git clone https://github.com/username/my-mcp-server
    cd my-mcp-server
-   ```
+````
 
 2. **Install Dependencies**
+
    ```bash
    # Python
    pip install -e ".[dev]"
-   
+
    # Node.js
    npm install
    ```
 
-3. **Run Tests**
+1. **Run Tests**
+
    ```bash
    # Python
    pytest
-   
+
    # Node.js
    npm test
    ```
@@ -876,22 +894,25 @@ Thank you for your interest in contributing! This document provides guidelines f
 ## Contribution Types
 
 ### Bug Reports
+
 - Use the provided bug report template
 - Include reproduction steps
 - Provide environment details
 
 ### Feature Requests
+
 - Use the feature request template
 - Describe the use case clearly
 - Consider API compatibility
 
 ### Code Contributions
+
 1. Fork the repository
-2. Create a feature branch
-3. Add tests for new functionality
-4. Ensure all tests pass
-5. Update documentation
-6. Submit a pull request
+1. Create a feature branch
+1. Add tests for new functionality
+1. Ensure all tests pass
+1. Update documentation
+1. Submit a pull request
 
 ## Code Style
 
@@ -908,7 +929,8 @@ Thank you for your interest in contributing! This document provides guidelines f
 - Update fixtures as needed
 
 Thank you for contributing!
-```
+
+````
 
 ### 5.2 Security Best Practices for Public Servers
 
@@ -956,9 +978,10 @@ def safe_read_file(file_path: str) -> str:
             return f.read()
     except UnicodeDecodeError:
         raise ValueError("File contains invalid characters")
-```
+````
 
 #### Rate Limiting and Resource Control
+
 ```python
 from mcp.server.fastmcp import FastMCP
 import time
@@ -1011,13 +1034,14 @@ def expensive_operation(input_data: str, client_id: str = "default") -> str:
     return f"Processed: {input_data}"
 ```
 
----
+______________________________________________________________________
 
 ## 6. Performance Optimization Guidelines
 
 ### 6.1 Caching Strategies
 
 #### Memory-Based Caching
+
 ```python
 from functools import lru_cache
 import time
@@ -1076,6 +1100,7 @@ def cached_operation(data: str) -> str:
 ### 6.2 Async Optimization
 
 #### Concurrent Operations
+
 ```python
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
@@ -1116,14 +1141,15 @@ def process_single_file(file_path: str) -> dict:
     return {"path": file_path, "size": os.path.getsize(file_path)}
 ```
 
----
+______________________________________________________________________
 
 ## 7. Documentation and API Reference
 
 ### 7.1 Comprehensive API Documentation
 
 #### Documenting MCP Servers
-```markdown
+
+````markdown
 # API Reference
 
 ## Tools
@@ -1153,21 +1179,24 @@ Processes data in various formats and returns structured results.
     }
   }
 }
-```
+````
 
 ### list_files
 
 Lists files in a directory with optional pattern filtering.
 
 **Parameters:**
+
 - `directory` (string): Directory path to list
 - `pattern` (string, optional): Glob pattern for filtering
 
 **Security Notes:**
+
 - Only accessible within configured root directories
 - Follows system permission model
 - Prevents directory traversal attacks
-```
+
+````
 
 ### 7.2 Auto-Generated Examples
 
@@ -1207,25 +1236,26 @@ Lists files in a directory with optional pattern filtering.
     }
   }
 }
-```
+````
 
----
+______________________________________________________________________
 
 ## 8. Debugging and Troubleshooting
 
 ### 8.1 Common Development Issues
 
-| Problem | Common Cause | Solution |
-|---------|--------------|----------|
-| **Server fails to start** | Missing dependencies or import errors | Use virtual environments, check imports |
-| **Tools not registered** | Decorator registration issues | Verify decorator syntax and registration order |
-| **Memory leaks** | Unclosed resources or circular references | Use proper context managers and monitoring |
-| **Performance degradation** | Inefficient algorithms or missing caching | Profile code and implement caching |
-| **Authentication failures** | Missing or invalid credentials | Verify environment variables and tokens |
+| Problem                     | Common Cause                              | Solution                                       |
+| --------------------------- | ----------------------------------------- | ---------------------------------------------- |
+| **Server fails to start**   | Missing dependencies or import errors     | Use virtual environments, check imports        |
+| **Tools not registered**    | Decorator registration issues             | Verify decorator syntax and registration order |
+| **Memory leaks**            | Unclosed resources or circular references | Use proper context managers and monitoring     |
+| **Performance degradation** | Inefficient algorithms or missing caching | Profile code and implement caching             |
+| **Authentication failures** | Missing or invalid credentials            | Verify environment variables and tokens        |
 
 ### 8.2 Debugging Tools and Techniques
 
 #### Logging Configuration
+
 ```python
 import logging
 from mcp.server.fastmcp import FastMCP
@@ -1272,32 +1302,35 @@ async def debug_async_operation(data: dict) -> str:
     return result
 ```
 
----
+______________________________________________________________________
 
 ## 9. Best Practices Summary
 
 ### Development Best Practices
+
 1. **Start with FastMCP**: Use the high-level framework for rapid development
-2. **Implement proper error handling**: Return structured errors for better client integration
-3. **Add comprehensive tests**: Unit tests, integration tests, and end-to-end testing
-4. **Use input validation**: Protect against malicious inputs and invalid data
-5. **Follow security guidelines**: Implement proper sandboxing and permission controls
+1. **Implement proper error handling**: Return structured errors for better client integration
+1. **Add comprehensive tests**: Unit tests, integration tests, and end-to-end testing
+1. **Use input validation**: Protect against malicious inputs and invalid data
+1. **Follow security guidelines**: Implement proper sandboxing and permission controls
 
 ### Performance Best Practices
+
 1. **Implement caching**: Cache expensive operations and frequently accessed data
-2. **Use async operations**: Leverage asyncio for I/O-bound operations
-3. **Monitor resource usage**: Track memory, CPU, and network usage
-4. **Optimize data structures**: Use efficient algorithms and data structures
-5. **Profile regularly**: Identify and address performance bottlenecks
+1. **Use async operations**: Leverage asyncio for I/O-bound operations
+1. **Monitor resource usage**: Track memory, CPU, and network usage
+1. **Optimize data structures**: Use efficient algorithms and data structures
+1. **Profile regularly**: Identify and address performance bottlenecks
 
 ### Community Best Practices
-1. **Provide comprehensive documentation**: Include examples and troubleshooting guides
-2. **Maintain semantic versioning**: Follow proper version bumping conventions
-3. **Engage with users**: Respond to issues and feedback promptly
-4. **Contribute back upstream**: Share improvements with the MCP community
-5. **Security first**: Prioritize security in all development decisions
 
----
+1. **Provide comprehensive documentation**: Include examples and troubleshooting guides
+1. **Maintain semantic versioning**: Follow proper version bumping conventions
+1. **Engage with users**: Respond to issues and feedback promptly
+1. **Contribute back upstream**: Share improvements with the MCP community
+1. **Security first**: Prioritize security in all development decisions
+
+______________________________________________________________________
 
 ## 10. Conclusion
 
@@ -1305,6 +1338,6 @@ Developing custom MCP servers requires understanding the protocol specifications
 
 The MCP ecosystem provides excellent tooling and frameworks that make server development accessible while maintaining the flexibility needed for sophisticated integrations. By following these guidelines and contributing back to the community, you can help build a robust ecosystem of MCP servers that extend AI capabilities across domains and use cases.
 
----
+______________________________________________________________________
 
 *Next: Chapter 25 provides comprehensive guidance for production deployment and operations.*

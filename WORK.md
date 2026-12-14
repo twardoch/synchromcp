@@ -9,12 +9,14 @@ Implemented the complete `synchromcp` package based on the requirements in `issu
 ### Tasks Completed
 
 1. **Research Phase**
+
    - Analyzed Claude Code settings schema for mcpServers structure
    - Researched MCP config locations for 20+ apps across macOS, Windows, Linux
    - Studied python-sdk and fastmcp libraries for reference
    - Documented findings in PLAN.md
 
-2. **Planning Phase**
+1. **Planning Phase**
+
    - Created comprehensive PLAN.md with:
      - Config file locations by platform
      - Unified mcpServers JSON schema
@@ -24,7 +26,8 @@ Implemented the complete `synchromcp` package based on the requirements in `issu
    - Updated CLAUDE.md with project-specific guidelines
    - Wrote README.md with usage examples
 
-3. **Implementation Phase**
+1. **Implementation Phase**
+
    - Created project structure with hatch + hatch-vcs
    - Implemented core modules:
      - `models.py`: Pydantic models for MCP servers
@@ -35,7 +38,8 @@ Implemented the complete `synchromcp` package based on the requirements in `issu
      - `cli.py`: Fire CLI with list, show, sync, validate, schema commands
    - Created GitHub Actions workflows for CI and releases
 
-4. **Testing Phase**
+1. **Testing Phase**
+
    - Wrote 32 tests covering models, config, readers, writers
    - All tests passing
    - Ruff check and format passing

@@ -1,9 +1,9 @@
 """
 File writers for JSON and TOML config files.
 
-This module is responsible for writing MCP configurations back to disk. 
-It carefully navigates the existing target configuration file and replaces 
-*only* the MCP server section (`mcpServers` or `mcp_servers`) while preserving 
+This module is responsible for writing MCP configurations back to disk.
+It carefully navigates the existing target configuration file and replaces
+*only* the MCP server section (`mcpServers` or `mcp_servers`) while preserving
 every other setting the user has configured in that file.
 """
 

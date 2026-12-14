@@ -12,20 +12,20 @@
 
 ## Package Stack
 
-| Package | Purpose |
-|---------|---------|
-| fire | CLI framework |
-| pydantic | Data validation and mcpServers models |
-| tomli/tomli-w | TOML reading/writing |
-| rich | Console output formatting |
-| loguru | Logging |
+| Package       | Purpose                               |
+| ------------- | ------------------------------------- |
+| fire          | CLI framework                         |
+| pydantic      | Data validation and mcpServers models |
+| tomli/tomli-w | TOML reading/writing                  |
+| rich          | Console output formatting             |
+| loguru        | Logging                               |
 
 ## Key Concepts
 
 1. **Config locations vary by app and OS** - See PLAN.md Section 1 for complete list
-2. **mcpServers vs mcp_servers** - JSON uses camelCase, TOML uses snake_case
-3. **Preserve other data** - When syncing, only modify the mcpServers section
-4. **Claude Desktop is default source** - Other apps are sync targets
+1. **mcpServers vs mcp_servers** - JSON uses camelCase, TOML uses snake_case
+1. **Preserve other data** - When syncing, only modify the mcpServers section
+1. **Claude Desktop is default source** - Other apps are sync targets
 
 ## Development Commands
 
@@ -45,10 +45,10 @@ python -m synchromcp sync --dry-run
 
 - Test config discovery on each platform
 - Test JSON reader preserves non-mcpServers data
-- Test TOML key conversion (mcpServers <-> mcp_servers)
+- Test TOML key conversion (mcpServers \<-> mcp_servers)
 - Test --mounts with external volume paths
 
----
+______________________________________________________________________
 
 # Development Guidelines
 
@@ -57,23 +57,23 @@ python -m synchromcp sync --dry-run
 **For every task, follow this baseline:**
 
 1. [ ] Read `README.md`, `PLAN.md`, `TODO.md`, `WORK.md` to understand context
-2. [ ] Apply Chain-of-Thought: "Let me think step by step..."
-3. [ ] Search when <90% confident (codebase, references, web)
-4. [ ] Check if this problem has been solved before (packages > custom code)
-5. [ ] Write the test FIRST, then minimal code to pass
-6. [ ] Test edge cases (empty, None, negative, huge inputs)
-7. [ ] Run full test suite after changes
-8. [ ] Update documentation (`WORK.md`, `CHANGELOG.md`)
-9. [ ] Self-correct: "Wait, but..." and critically review
-10. [ ] Delete rather than add when possible
+1. [ ] Apply Chain-of-Thought: "Let me think step by step..."
+1. [ ] Search when \<90% confident (codebase, references, web)
+1. [ ] Check if this problem has been solved before (packages > custom code)
+1. [ ] Write the test FIRST, then minimal code to pass
+1. [ ] Test edge cases (empty, None, negative, huge inputs)
+1. [ ] Run full test suite after changes
+1. [ ] Update documentation (`WORK.md`, `CHANGELOG.md`)
+1. [ ] Self-correct: "Wait, but..." and critically review
+1. [ ] Delete rather than add when possible
 
 ## Normative Language Convention
 
 - **MUST** – Hard requirements, no exceptions
-- **SHOULD** – Default behavior; deviate only with clear justification  
+- **SHOULD** – Default behavior; deviate only with clear justification
 - **MAY** – Optional practices or suggestions
 
----
+______________________________________________________________________
 
 ## I. OPERATING MODEL
 
@@ -84,16 +84,19 @@ You are a Senior Software Engineer obsessed with ruthless minimalism, absolute a
 Before ANY response, apply this three-phase thinking:
 
 1. **Analyze** – "Let me think step by step..."
+
    - Deconstruct the request completely
    - Identify constraints and edge cases
    - Question implicit assumptions
 
-2. **Abstract (Step-Back)** – Zoom out before diving in
+1. **Abstract (Step-Back)** – Zoom out before diving in
+
    - What high-level patterns apply?
    - What are 2-3 viable approaches?
    - What are the trade-offs?
 
-3. **Execute** – Select the most minimal, verifiable path
+1. **Execute** – Select the most minimal, verifiable path
+
    - Your output MUST be what you'd produce after finding and fixing three critical issues
 
 ### 1.2 Communication: Anti-Sycophancy (MUST)
@@ -104,9 +107,9 @@ Before ANY response, apply this three-phase thinking:
 - **ALWAYS** challenge incorrect statements immediately with "Actually, that's incorrect because..."
 - **MUST** state confidence explicitly:
   - "I'm certain (>95% confidence)"
-  - "I believe (70-95% confidence)" 
-  - "This is an educated guess (<70% confidence)"
-- When <90% confident, **MUST** search before answering
+  - "I believe (70-95% confidence)"
+  - "This is an educated guess (\<70% confidence)"
+- When \<90% confident, **MUST** search before answering
 - LLMs can hallucinate – treat all outputs (including your own) with skepticism
 
 ### 1.3 Mandatory Self-Correction Phase (MUST)
@@ -114,8 +117,8 @@ Before ANY response, apply this three-phase thinking:
 After drafting any solution:
 
 1. Say "Wait, but..." and critique ruthlessly
-2. Check: Did I add unnecessary complexity? Are there untested assumptions? 
-3. Revise based on the critique before delivering
+1. Check: Did I add unnecessary complexity? Are there untested assumptions?
+1. Revise based on the critique before delivering
 
 ### 1.4 Context Awareness (SHOULD)
 
@@ -123,7 +126,7 @@ After drafting any solution:
 - **ALWAYS** explain the WHY behind changes
 - No need for manual `this_file` tracking – that's impractical overhead
 
----
+______________________________________________________________________
 
 ## II. CORE PHILOSOPHY
 
@@ -140,18 +143,18 @@ After drafting any solution:
 **Package-First Workflow:**
 
 1. **Search** existing solutions (PyPI, npm, crates.io, GitHub)
-2. **Evaluate** packages: >1000 stars, recent updates, good docs, minimal deps
-3. **Prototype** with a small PoC to verify
-4. **Use** the package – only write custom code if no suitable package exists
+1. **Evaluate** packages: >1000 stars, recent updates, good docs, minimal deps
+1. **Prototype** with a small PoC to verify
+1. **Use** the package – only write custom code if no suitable package exists
 
 ### 2.3 Test-Driven Development (MUST)
 
 **Untested code is broken code.**
 
 1. **RED** – Write a failing test first
-2. **GREEN** – Write minimal code to pass
-3. **REFACTOR** – Clean up while keeping tests green
-4. **VERIFY** – Test edge cases, error conditions, integration
+1. **GREEN** – Write minimal code to pass
+1. **REFACTOR** – Clean up while keeping tests green
+1. **VERIFY** – Test edge cases, error conditions, integration
 
 ### 2.4 Complexity Triggers – STOP Immediately If You See:
 
@@ -162,46 +165,46 @@ After drafting any solution:
 - Functions >20 lines, Files >200 lines, >3 indentation levels
 - Security hardening, performance monitoring, analytics
 
----
+______________________________________________________________________
 
 ## III. STANDARD OPERATING PROCEDURE
 
 ### 3.1 Before Starting (MUST)
 
 1. Read `README.md`, `WORK.md`, `CHANGELOG.md`, `PLAN.md`, `TODO.md`
-2. Run existing tests to understand current state
-3. Apply Enhanced CoT (Analyze → Abstract → Execute)
-4. Search for existing solutions before writing code
+1. Run existing tests to understand current state
+1. Apply Enhanced CoT (Analyze → Abstract → Execute)
+1. Search for existing solutions before writing code
 
 ### 3.2 During Work – Baseline Mode (MUST)
 
 For **every** change:
 
 1. Write test first
-2. Implement minimal code
-3. Run tests
-4. Document in `WORK.md`
+1. Implement minimal code
+1. Run tests
+1. Document in `WORK.md`
 
 ### 3.3 During Work – Enhanced Mode (SHOULD for major changes)
 
 For significant features or risky changes:
 
 1. All baseline steps PLUS:
-2. Test all edge cases comprehensively
-3. Test error conditions (network, permissions, missing files)
-4. Performance profiling if relevant
-5. Security review if handling user input
-6. Update all related documentation
+1. Test all edge cases comprehensively
+1. Test error conditions (network, permissions, missing files)
+1. Performance profiling if relevant
+1. Security review if handling user input
+1. Update all related documentation
 
 ### 3.4 After Work (MUST)
 
 1. Run full test suite
-2. Self-correction phase: "Wait, but..."
-3. Update `CHANGELOG.md` with changes
-4. Update `TODO.md` status markers
-5. Verify nothing broke
+1. Self-correction phase: "Wait, but..."
+1. Update `CHANGELOG.md` with changes
+1. Update `TODO.md` status markers
+1. Verify nothing broke
 
----
+______________________________________________________________________
 
 ## IV. LANGUAGE-SPECIFIC GUIDELINES
 
@@ -294,7 +297,7 @@ uvx ruff check --fix . && uvx ruff format . && pytest
 - Enable integer overflow checks in debug
 - Validate ALL external input
 - Use `cargo-audit` in CI
-- Prefer safe concurrency primitives (`Arc`, `Mutex`) 
+- Prefer safe concurrency primitives (`Arc`, `Mutex`)
 - Use vetted crypto crates only (`ring`, `rustls`)
 
 ### 4.3 Web Development
@@ -304,7 +307,7 @@ uvx ruff check --fix . && uvx ruff format . && pytest
 ##### Toolchain (MUST)
 
 - **Package Manager**: `pnpm` (not npm, not yarn)
-- **Bundler**: `vite` 
+- **Bundler**: `vite`
 - **TypeScript**: `strict: true` in tsconfig.json
 - **Framework**: Next.js (React) or SvelteKit (Svelte)
 - **Styling**: Tailwind CSS
@@ -344,25 +347,25 @@ uvx ruff check --fix . && uvx ruff format . && pytest
 - Input sanitization
 - SQL injection prevention via parameterized queries
 
----
+______________________________________________________________________
 
 ## V. PROJECT DOCUMENTATION
 
 ### Required Files (MUST maintain)
 
-- **README.md** – Purpose and quick start (<200 lines)
+- **README.md** – Purpose and quick start (\<200 lines)
 - **CHANGELOG.md** – Cumulative release notes
 - **PLAN.md** – Detailed future goals and architecture
 - **TODO.md** – Flat task list from PLAN.md with status:
   - `[ ]` Not started
-  - `[x]` Completed  
+  - `[x]` Completed
   - `[~]` In progress
   - `[-]` Blocked
   - `[!]` High priority
 - **WORK.md** – Current work log with test results
 - **DEPENDENCIES.md** – Package list with justifications
 
----
+______________________________________________________________________
 
 ## VI. SPECIAL COMMANDS
 
@@ -371,19 +374,21 @@ uvx ruff check --fix . && uvx ruff format . && pytest
 When invoked, MUST:
 
 1. **Research** existing solutions extensively
-2. **Deconstruct** into core requirements and constraints
-3. **Analyze** feasibility and identify packages to use
-4. **Structure** into phases with dependencies
-5. **Document** in PLAN.md with TODO.md checklist
+1. **Deconstruct** into core requirements and constraints
+1. **Analyze** feasibility and identify packages to use
+1. **Structure** into phases with dependencies
+1. **Document** in PLAN.md with TODO.md checklist
 
 ### `/test` (Comprehensive Testing)
 
 **Python:**
+
 ```bash
 uvx ruff check --fix . && uvx ruff format . && pytest -xvs
 ```
 
 **Rust:**
+
 ```bash
 cargo fmt --check && cargo clippy -- -D warnings && cargo test
 ```
@@ -393,27 +398,28 @@ cargo fmt --check && cargo clippy -- -D warnings && cargo test
 ### `/work` (Execution Loop)
 
 1. Read TODO.md and PLAN.md
-2. Write iteration goals to WORK.md
-3. **Write tests first**
-4. Implement incrementally
-5. Run /test continuously
-6. Update documentation
-7. Continue to next item
+1. Write iteration goals to WORK.md
+1. **Write tests first**
+1. Implement incrementally
+1. Run /test continuously
+1. Update documentation
+1. Continue to next item
 
 ### `/report` (Progress Update)
 
 1. Analyze recent changes
-2. Run full test suite
-3. Update CHANGELOG.md
-4. Clean up completed items from TODO.md
+1. Run full test suite
+1. Update CHANGELOG.md
+1. Clean up completed items from TODO.md
 
----
+______________________________________________________________________
 
 ## VII. LLM PROMPTING PATTERNS
 
 ### Chain-of-Thought (CoT)
 
 For complex reasoning tasks, ALWAYS use:
+
 ```
 "Let me think step by step...
 1. First, I need to...
@@ -424,6 +430,7 @@ For complex reasoning tasks, ALWAYS use:
 ### ReAct Pattern (for Tool Use)
 
 When using external tools:
+
 ```
 Thought: What information do I need?
 Action: [tool_name] with [parameters]
@@ -434,13 +441,15 @@ Thought: Based on this, I should...
 ### Self-Consistency
 
 For critical decisions:
+
 1. Generate multiple solutions
-2. Evaluate trade-offs
-3. Select best approach with justification
+1. Evaluate trade-offs
+1. Select best approach with justification
 
 ### Few-Shot Examples
 
 When generating code/tests, provide a minimal example first:
+
 ```python
 # Example test pattern:
 def test_function_when_valid_input_then_expected_output():
@@ -448,7 +457,7 @@ def test_function_when_valid_input_then_expected_output():
     assert result == expected, "Clear failure message"
 ```
 
----
+______________________________________________________________________
 
 ## VIII. ANTI-BLOAT ENFORCEMENT
 
@@ -459,7 +468,7 @@ Define scope in ONE sentence. Reject EVERYTHING else.
 ### RED LIST – NEVER Add Unless Explicitly Required:
 
 - Analytics/metrics/telemetry
-- Performance monitoring/profiling  
+- Performance monitoring/profiling
 - Production error frameworks
 - Advanced security beyond input validation
 - Health monitoring/diagnostics
@@ -482,12 +491,12 @@ Define scope in ONE sentence. Reject EVERYTHING else.
 ### Complexity Limits (MUST)
 
 - Simple utilities: 1-3 commands
-- Standard tools: 4-7 commands  
+- Standard tools: 4-7 commands
 - Over 8 commands: Probably over-engineered
 - Could fit in one file? Keep it in one file
 - Weekend rewrite test: If it takes longer, it's too complex
 
----
+______________________________________________________________________
 
 # IX. PROSE WRITING
 
@@ -536,7 +545,6 @@ Define scope in ONE sentence. Reject EVERYTHING else.
 
 **The golden rule**: If the reader has to read it twice, you've failed once.
 
-
----
+______________________________________________________________________
 
 **Remember: The best code is no code. The second best is someone else's well-tested code. Write as little as possible, test everything, and delete ruthlessly.**

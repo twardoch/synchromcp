@@ -85,17 +85,17 @@ synchromcp validate ~/.boltai/mcp.json
 
 ## Supported apps
 
-| App | macOS | Windows | Linux |
-|-----|:-----:|:-------:|:-----:|
-| Claude Desktop | Y | Y | Y |
-| Claude Code | Y | Y | Y |
-| Cursor | Y | Y | Y |
-| BoltAI | Y | — | — |
-| Gemini CLI | Y | Y | Y |
-| Codex CLI | Y | Y | Y |
-| Jan | Y | Y | Y |
-| VSCode Kilo Code | Y | Y | Y |
-| VSCode Roo Code | Y | Y | Y |
+| App              | macOS | Windows | Linux |
+| ---------------- | :---: | :-----: | :---: |
+| Claude Desktop   |   Y   |    Y    |   Y   |
+| Claude Code      |   Y   |    Y    |   Y   |
+| Cursor           |   Y   |    Y    |   Y   |
+| BoltAI           |   Y   |    —    |   —   |
+| Gemini CLI       |   Y   |    Y    |   Y   |
+| Codex CLI        |   Y   |    Y    |   Y   |
+| Jan              |   Y   |    Y    |   Y   |
+| VSCode Kilo Code |   Y   |    Y    |   Y   |
+| VSCode Roo Code  |   Y   |    Y    |   Y   |
 
 ## JSON vs TOML
 
@@ -122,8 +122,8 @@ args = ["-y", "@my/server"]
 ## How it works
 
 1. Reads the source config (`mcpServers` section only).
-2. Discovers all known target config files on the current system.
-3. For each target: reads the existing file, replaces only the `mcpServers` (or `mcp_servers`) section, writes the file back. All other data in the target is preserved.
+1. Discovers all known target config files on the current system.
+1. For each target: reads the existing file, replaces only the `mcpServers` (or `mcp_servers`) section, writes the file back. All other data in the target is preserved.
 
 Targets that don't exist yet are skipped silently.
 

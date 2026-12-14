@@ -2,7 +2,7 @@
 
 Rules for code, documentation, and configuration in this repository.
 
----
+______________________________________________________________________
 
 ## Python code
 
@@ -28,7 +28,7 @@ Rules for code, documentation, and configuration in this repository.
 - **Type checking:** `mypy --strict`. All public modules must be clean under
   strict mode.
 
----
+______________________________________________________________________
 
 ## Tests
 
@@ -46,7 +46,7 @@ Rules for code, documentation, and configuration in this repository.
   module. Two `TestLoadSource` classes in the same file is a bug — the second
   silently shadows the first.
 
----
+______________________________________________________________________
 
 ## Documentation (src_docs/)
 
@@ -54,14 +54,14 @@ Rules for code, documentation, and configuration in this repository.
   Source lives in `src_docs/`, output goes to `docs/`.
 - **Voice:** second person ("you"), present tense, active voice. Short
   sentences. No jargon beyond MCP terminology.
-- **Code blocks:** always include a language hint (` ```bash `, ` ```json `,
-  ` ```toml `, ` ```python `).
+- **Code blocks:** always include a language hint (```` ```bash ````, ```` ```json ````,
+  ```` ```toml ````, ```` ```python ````).
 - **Tables:** used for reference data (supported apps, option flags). Keep
   cells short; wrap long paths with `…` abbreviations.
 - **File naming:** `kebab-case.md` for general pages,
   `UPPER_CASE.md` for meta files (README, STYLE_GUIDE, CHANGELOG).
 
----
+______________________________________________________________________
 
 ## Configuration files
 
@@ -75,7 +75,7 @@ Rules for code, documentation, and configuration in this repository.
 - **TOML target files:** written by `tomli-w`. Key ordering follows TOML spec;
   no manual reordering needed.
 
----
+______________________________________________________________________
 
 ## Commit messages
 
@@ -86,15 +86,15 @@ Rules for code, documentation, and configuration in this repository.
   Reference the behaviour before and after if it affects users.
 - **No "WIP" commits** on `main`. Squash before merging.
 
----
+______________________________________________________________________
 
 ## Release process
 
 1. Merge all changes to `main` with green CI.
-2. Tag: `git tag vX.Y.Z` (semantic versioning, `hatch-vcs` derives the
+1. Tag: `git tag vX.Y.Z` (semantic versioning, `hatch-vcs` derives the
    package version from the tag automatically).
-3. Push the tag: `git push origin vX.Y.Z`.
-4. The release CI workflow publishes to PyPI.
+1. Push the tag: `git push origin vX.Y.Z`.
+1. The release CI workflow publishes to PyPI.
 
 > **Package naming note:** `synchromcp` is the name used in this repository
 > and in `pyproject.toml`. As of 2026-06, the PyPI package `synchromcp` does

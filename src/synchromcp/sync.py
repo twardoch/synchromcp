@@ -1,9 +1,9 @@
 """
 Sync logic for MCP configurations.
 
-This module orchestrates the process of finding the source MCP configuration, 
-discovering target configuration files across the system, and writing the 
-source's `mcpServers` data into each target file while preserving the targets' 
+This module orchestrates the process of finding the source MCP configuration,
+discovering target configuration files across the system, and writing the
+source's `mcpServers` data into each target file while preserving the targets'
 existing outer structure.
 """
 
@@ -59,7 +59,7 @@ def load_source(source_path: Path | None = None) -> tuple[Path, McpServersConfig
         source_path: Path to the source config file. If None, uses the default.
 
     Returns:
-        A tuple containing the resolved path to the source file and the parsed 
+        A tuple containing the resolved path to the source file and the parsed
         MCP server configuration.
 
     Raises:
@@ -121,8 +121,8 @@ def sync_configs(
     """
     Synchronize MCP configurations from a source file to multiple targets.
 
-    Reads the `mcpServers` section from the source file and writes it to 
-    all discovered (or explicitly provided) target files. Target files are 
+    Reads the `mcpServers` section from the source file and writes it to
+    all discovered (or explicitly provided) target files. Target files are
     partially updated; non-MCP data is left untouched.
 
     Args:
@@ -191,7 +191,7 @@ def sync_configs(
     # 3. Synchronize data to each target
     for target in discovered:
         try:
-            # We must read the existing target file so we can inject the new 
+            # We must read the existing target file so we can inject the new
             # MCP config while preserving everything else.
             data, _ = read_config(target.path, target.location)
 

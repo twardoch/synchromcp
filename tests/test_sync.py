@@ -20,11 +20,15 @@ class TestLoadSource:
     def test_load_valid_source(self, tmp_path):
         """Test loading a valid source config."""
         source_file = tmp_path / "source.json"
-        source_file.write_text(json.dumps({
-            "mcpServers": {
-                "server1": {"command": "npx", "args": ["-y", "pkg"]},
-            }
-        }))
+        source_file.write_text(
+            json.dumps(
+                {
+                    "mcpServers": {
+                        "server1": {"command": "npx", "args": ["-y", "pkg"]},
+                    }
+                }
+            )
+        )
 
         path, config = load_source(source_file)
         assert path == source_file
@@ -54,20 +58,28 @@ class TestSyncConfigs:
         """Test syncing to a single target file."""
         # Create source
         source = tmp_path / "source.json"
-        source.write_text(json.dumps({
-            "mcpServers": {
-                "new_server": {"command": "npx", "args": ["-y", "new"]},
-            }
-        }))
+        source.write_text(
+            json.dumps(
+                {
+                    "mcpServers": {
+                        "new_server": {"command": "npx", "args": ["-y", "new"]},
+                    }
+                }
+            )
+        )
 
         # Create target with existing data
         target = tmp_path / "target.json"
-        target.write_text(json.dumps({
-            "theme": "dark",
-            "mcpServers": {
-                "old_server": {"command": "old"},
-            }
-        }))
+        target.write_text(
+            json.dumps(
+                {
+                    "theme": "dark",
+                    "mcpServers": {
+                        "old_server": {"command": "old"},
+                    },
+                }
+            )
+        )
 
         results = sync_configs(
             source_path=source,
@@ -86,18 +98,24 @@ class TestSyncConfigs:
     def test_sync_dry_run(self, tmp_path):
         """Test sync with dry-run mode."""
         source = tmp_path / "source.json"
-        source.write_text(json.dumps({
-            "mcpServers": {
-                "server1": {"command": "test"},
-            }
-        }))
+        source.write_text(
+            json.dumps(
+                {
+                    "mcpServers": {
+                        "server1": {"command": "test"},
+                    }
+                }
+            )
+        )
 
         target = tmp_path / "target.json"
-        original_content = json.dumps({
-            "mcpServers": {
-                "old": {"command": "old"},
+        original_content = json.dumps(
+            {
+                "mcpServers": {
+                    "old": {"command": "old"},
+                }
             }
-        })
+        )
         target.write_text(original_content)
 
         results = sync_configs(
@@ -116,11 +134,15 @@ class TestSyncConfigs:
     def test_sync_missing_target(self, tmp_path):
         """Test sync when target file doesn't exist."""
         source = tmp_path / "source.json"
-        source.write_text(json.dumps({
-            "mcpServers": {
-                "server1": {"command": "test"},
-            }
-        }))
+        source.write_text(
+            json.dumps(
+                {
+                    "mcpServers": {
+                        "server1": {"command": "test"},
+                    }
+                }
+            )
+        )
 
         results = sync_configs(
             source_path=source,
@@ -134,11 +156,15 @@ class TestSyncConfigs:
     def test_sync_multiple_targets(self, tmp_path):
         """Test syncing to multiple target files."""
         source = tmp_path / "source.json"
-        source.write_text(json.dumps({
-            "mcpServers": {
-                "server1": {"command": "test"},
-            }
-        }))
+        source.write_text(
+            json.dumps(
+                {
+                    "mcpServers": {
+                        "server1": {"command": "test"},
+                    }
+                }
+            )
+        )
 
         targets = []
         for i in range(3):
@@ -157,11 +183,15 @@ class TestSyncConfigs:
     def test_sync_source_excluded_from_targets(self, tmp_path):
         """Test that source file is excluded from targets."""
         source = tmp_path / "source.json"
-        source.write_text(json.dumps({
-            "mcpServers": {
-                "server1": {"command": "test"},
-            }
-        }))
+        source.write_text(
+            json.dumps(
+                {
+                    "mcpServers": {
+                        "server1": {"command": "test"},
+                    }
+                }
+            )
+        )
 
         # Try to sync to source itself
         results = sync_configs(
@@ -204,11 +234,15 @@ args = ["server.py"]
     def test_sync_toml_target(self, tmp_path):
         """Test syncing to a TOML target file."""
         source = tmp_path / "source.json"
-        source.write_text(json.dumps({
-            "mcpServers": {
-                "server1": {"command": "test", "args": ["arg1"]},
-            }
-        }))
+        source.write_text(
+            json.dumps(
+                {
+                    "mcpServers": {
+                        "server1": {"command": "test", "args": ["arg1"]},
+                    }
+                }
+            )
+        )
 
         target = tmp_path / "target.toml"
         target.write_text("""
@@ -226,6 +260,7 @@ command = "old"
 
         # Verify target was updated and old data preserved
         import tomllib
+
         written = tomllib.loads(target.read_text())
         assert "server1" in written["mcp_servers"]
         assert "old_server" not in written["mcp_servers"]
@@ -234,11 +269,15 @@ command = "old"
         """Test sync with automatic target discovery."""
         # Create source
         source = tmp_path / "source.json"
-        source.write_text(json.dumps({
-            "mcpServers": {
-                "server1": {"command": "test"},
-            }
-        }))
+        source.write_text(
+            json.dumps(
+                {
+                    "mcpServers": {
+                        "server1": {"command": "test"},
+                    }
+                }
+            )
+        )
 
         # Mock discover_configs to return some test configs
         mock_discovered = [
@@ -249,7 +288,7 @@ command = "old"
                     file_type=FileType.JSON,
                     mcp_key=McpKey.CAMEL,
                 ),
-                path=tmp_path / "test1.json"
+                path=tmp_path / "test1.json",
             ),
             DiscoveredConfig(
                 location=ConfigLocation(
@@ -258,15 +297,15 @@ command = "old"
                     file_type=FileType.JSON,
                     mcp_key=McpKey.CAMEL,
                 ),
-                path=tmp_path / "test2.json"
-            )
+                path=tmp_path / "test2.json",
+            ),
         ]
 
         # Create test config files
         for discovered in mock_discovered:
             discovered.path.write_text(json.dumps({"mcpServers": {}}))
 
-        with patch('synchromcp.sync.discover_configs', return_value=mock_discovered):
+        with patch("synchromcp.sync.discover_configs", return_value=mock_discovered):
             results = sync_configs(source_path=source)
 
         assert len(results) == 2
@@ -288,11 +327,15 @@ command = "old"
         source.write_text(json.dumps({"mcpServers": {}}))
 
         target = tmp_path / "target.json"
-        target.write_text(json.dumps({
-            "mcpServers": {
-                "old": {"command": "old"},
-            }
-        }))
+        target.write_text(
+            json.dumps(
+                {
+                    "mcpServers": {
+                        "old": {"command": "old"},
+                    }
+                }
+            )
+        )
 
         results = sync_configs(
             source_path=source,
@@ -314,11 +357,15 @@ class TestLoadSource:
     def test_load_valid_source(self, tmp_path):
         """Test loading a valid source config."""
         source_file = tmp_path / "source.json"
-        source_file.write_text(json.dumps({
-            "mcpServers": {
-                "server1": {"command": "npx", "args": ["-y", "pkg"]},
-            }
-        }))
+        source_file.write_text(
+            json.dumps(
+                {
+                    "mcpServers": {
+                        "server1": {"command": "npx", "args": ["-y", "pkg"]},
+                    }
+                }
+            )
+        )
 
         path, config = load_source(source_file)
         assert path == source_file
@@ -360,34 +407,42 @@ TEST = "value"
     def test_load_source_with_invalid_data(self, tmp_path):
         """Test loading source with invalid MCP server data."""
         source_file = tmp_path / "source.json"
-        source_file.write_text(json.dumps({
-            "mcpServers": {
-                "invalid_server": {
-                    # Missing both command and url - should fail validation
-                    "environment": {"TEST": "value"}
+        source_file.write_text(
+            json.dumps(
+                {
+                    "mcpServers": {
+                        "invalid_server": {
+                            # Missing both command and url - should fail validation
+                            "environment": {"TEST": "value"}
+                        }
+                    }
                 }
-            }
-        }))
+            )
+        )
 
         with pytest.raises(ValueError, match="No valid MCP servers"):
             load_source(source_file)
 
-    @patch('synchromcp.sync.get_default_source')
+    @patch("synchromcp.sync.get_default_source")
     def test_load_source_uses_default_when_none(self, mock_get_default, tmp_path):
         """Test that load_source uses get_default_source when source_path is None."""
         default_file = tmp_path / "default.json"
-        default_file.write_text(json.dumps({
-            "mcpServers": {
-                "default": {"command": "default"},
-            }
-        }))
+        default_file.write_text(
+            json.dumps(
+                {
+                    "mcpServers": {
+                        "default": {"command": "default"},
+                    }
+                }
+            )
+        )
         mock_get_default.return_value = default_file
 
         path, config = load_source(None)
         assert path == default_file
         assert "default" in config.servers
 
-    @patch('synchromcp.sync.get_default_source')
+    @patch("synchromcp.sync.get_default_source")
     def test_load_source_no_default_available(self, mock_get_default):
         """Test load_source when no default source is available."""
         mock_get_default.return_value = None

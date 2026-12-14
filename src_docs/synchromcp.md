@@ -4,38 +4,38 @@ One config file to rule all AI tools. `synchromcp` keeps your MCP server
 configurations in sync across every AI app on your machine so you never
 forget to add a new server to Cursor after adding it to Claude Desktop.
 
----
+______________________________________________________________________
 
 ## Supported apps
 
-| App | macOS path | Windows path | Linux path | Format |
-|-----|-----------|-------------|-----------|--------|
-| Claude Desktop | `~/Library/Application Support/Claude/claude_desktop_config.json` | `%APPDATA%\Claude\claude_desktop_config.json` | `~/.config/Claude/claude_desktop_config.json` | JSON |
-| Claude Code | `~/.claude.json` | `~/.claude.json` | `~/.claude.json` | JSON |
-| Cursor | `~/.cursor/mcp.json` | `~/.cursor/mcp.json` | `~/.cursor/mcp.json` | JSON |
-| BoltAI | `~/.boltai/mcp.json` | — | — | JSON |
-| Gemini CLI | `~/.gemini/settings.json` | `~/.gemini/settings.json` | `~/.gemini/settings.json` | JSON |
-| Codex CLI | `~/.codex/config.toml` | `~/.codex/config.toml` | `~/.codex/config.toml` | **TOML** |
-| Jan | `~/jan/mcp_config.json` | `~/jan/mcp_config.json` | `~/jan/mcp_config.json` | JSON |
-| Factory | `~/.factory/mcp.json` | `~/.factory/mcp.json` | `~/.factory/mcp.json` | JSON |
-| Void Editor | `~/.void-editor/mcp.json` | `~/.void-editor/mcp.json` | `~/.void-editor/mcp.json` | JSON |
-| llxprt | `~/.llxprt/settings.json` | `~/.llxprt/settings.json` | `~/.llxprt/settings.json` | JSON |
-| Qwen | `~/.qwen/settings.json` | `~/.qwen/settings.json` | `~/.qwen/settings.json` | JSON |
-| Gemini Antigravity | `~/.gemini/antigravity/mcp_config.json` | same | same | JSON |
-| VSCode Kilo Code | `…/Code/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json` | same under `%APPDATA%` | same under `~/.config` | JSON |
-| VSCode Roo Code | `…/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` | same | same | JSON |
-| VSCode Insiders Kilo Code | `…/Code - Insiders/…/mcp_settings.json` | same | same | JSON |
-| VSCode Insiders Roo Code | `…/Code - Insiders/…/mcp_settings.json` | same | same | JSON |
-| Cursor Kilo Code | `…/Cursor/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json` | same | same | JSON |
-| Cursor Roo Code | `…/Cursor/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` | same | same | JSON |
-| Antigravity Kilo Code | `…/Antigravity/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json` | same | same | JSON |
-| Antigravity Roo Code | `…/Antigravity/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` | same | same | JSON |
+| App                       | macOS path                                                                               | Windows path                                  | Linux path                                    | Format   |
+| ------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------- | -------- |
+| Claude Desktop            | `~/Library/Application Support/Claude/claude_desktop_config.json`                        | `%APPDATA%\Claude\claude_desktop_config.json` | `~/.config/Claude/claude_desktop_config.json` | JSON     |
+| Claude Code               | `~/.claude.json`                                                                         | `~/.claude.json`                              | `~/.claude.json`                              | JSON     |
+| Cursor                    | `~/.cursor/mcp.json`                                                                     | `~/.cursor/mcp.json`                          | `~/.cursor/mcp.json`                          | JSON     |
+| BoltAI                    | `~/.boltai/mcp.json`                                                                     | —                                             | —                                             | JSON     |
+| Gemini CLI                | `~/.gemini/settings.json`                                                                | `~/.gemini/settings.json`                     | `~/.gemini/settings.json`                     | JSON     |
+| Codex CLI                 | `~/.codex/config.toml`                                                                   | `~/.codex/config.toml`                        | `~/.codex/config.toml`                        | **TOML** |
+| Jan                       | `~/jan/mcp_config.json`                                                                  | `~/jan/mcp_config.json`                       | `~/jan/mcp_config.json`                       | JSON     |
+| Factory                   | `~/.factory/mcp.json`                                                                    | `~/.factory/mcp.json`                         | `~/.factory/mcp.json`                         | JSON     |
+| Void Editor               | `~/.void-editor/mcp.json`                                                                | `~/.void-editor/mcp.json`                     | `~/.void-editor/mcp.json`                     | JSON     |
+| llxprt                    | `~/.llxprt/settings.json`                                                                | `~/.llxprt/settings.json`                     | `~/.llxprt/settings.json`                     | JSON     |
+| Qwen                      | `~/.qwen/settings.json`                                                                  | `~/.qwen/settings.json`                       | `~/.qwen/settings.json`                       | JSON     |
+| Gemini Antigravity        | `~/.gemini/antigravity/mcp_config.json`                                                  | same                                          | same                                          | JSON     |
+| VSCode Kilo Code          | `…/Code/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json`                | same under `%APPDATA%`                        | same under `~/.config`                        | JSON     |
+| VSCode Roo Code           | `…/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json`        | same                                          | same                                          | JSON     |
+| VSCode Insiders Kilo Code | `…/Code - Insiders/…/mcp_settings.json`                                                  | same                                          | same                                          | JSON     |
+| VSCode Insiders Roo Code  | `…/Code - Insiders/…/mcp_settings.json`                                                  | same                                          | same                                          | JSON     |
+| Cursor Kilo Code          | `…/Cursor/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json`              | same                                          | same                                          | JSON     |
+| Cursor Roo Code           | `…/Cursor/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json`      | same                                          | same                                          | JSON     |
+| Antigravity Kilo Code     | `…/Antigravity/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json`         | same                                          | same                                          | JSON     |
+| Antigravity Roo Code      | `…/Antigravity/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` | same                                          | same                                          | JSON     |
 
 Only files that **already exist on disk** are discovered; missing targets are
 skipped silently. To list exactly what will be found on your machine, run
 `synchromcp list` before syncing.
 
----
+______________________________________________________________________
 
 ## Dry-run vs apply
 
@@ -51,14 +51,13 @@ synchromcp sync
 ```
 
 Both commands print the same results table. In dry-run mode the **Status**
-column shows `Would update (dry run)`; in apply mode it shows `Updated
-successfully`. Any target that fails (permission error, parse error) shows
+column shows `Would update (dry run)`; in apply mode it shows `Updated successfully`. Any target that fails (permission error, parse error) shows
 `FAIL` in either mode.
 
 **Rule of thumb:** run `--dry-run` whenever you change the source config or
 run `synchromcp` on a new machine for the first time.
 
----
+______________________________________________________________________
 
 ## JSON vs TOML
 
@@ -93,7 +92,7 @@ args = ["-y", "@my/server"]
 - The format of each target is determined by the file extension (`.json` vs
   `.toml`); you never have to specify it manually.
 
----
+______________________________________________________________________
 
 ## Backup strategy
 
@@ -123,7 +122,7 @@ is replaced. Every other key in every target file — themes, keybindings,
 telemetry settings, extension preferences — is left untouched. The only data
 at risk is the existing `mcpServers` block in the target.
 
----
+______________________________________________________________________
 
 ## Troubleshooting
 

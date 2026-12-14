@@ -1,8 +1,8 @@
 """
 File readers for JSON and TOML config files.
 
-Provides utilities to read application configuration files and extract just the 
-MCP server definitions (`mcpServers` or `mcp_servers`). It gracefully handles 
+Provides utilities to read application configuration files and extract just the
+MCP server definitions (`mcpServers` or `mcp_servers`). It gracefully handles
 files where the MCP configuration is deeply nested.
 """
 
@@ -75,7 +75,7 @@ def read_config(
     """
     Read a configuration file from disk and parse its MCP servers.
 
-    Loads the entire file so we can preserve it later during sync, extracts the 
+    Loads the entire file so we can preserve it later during sync, extracts the
     MCP section, and validates it against our Pydantic models.
 
     Args:
@@ -85,7 +85,7 @@ def read_config(
     Returns:
         A tuple containing:
         1. The raw parsed dictionary of the *entire* file.
-        2. A validated `McpServersConfig` object, or None if the file was invalid 
+        2. A validated `McpServersConfig` object, or None if the file was invalid
            or contained no MCP servers.
     """
     if location.file_type == FileType.JSON:

@@ -13,4 +13,3 @@ def test_zensical_config_uses_src_docs_and_docs() -> None:
 
     assert project.get("docs_dir") == "src_docs"
     assert project.get("site_dir") == "docs"
-

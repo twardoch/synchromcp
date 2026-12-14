@@ -1,8 +1,8 @@
 """
 Config file discovery and platform-specific paths.
 
-This module stores a registry of known MCP applications and where they keep 
-their configuration files across macOS, Windows, and Linux. It handles expanding 
+This module stores a registry of known MCP applications and where they keep
+their configuration files across macOS, Windows, and Linux. It handles expanding
 these templates into actual file paths on the local system or external drives.
 """
 
@@ -18,7 +18,7 @@ from pathlib import Path
 class FileType(Enum):
     """
     The format of the configuration file.
-    
+
     Most apps use JSON. Codex CLI uses TOML.
     """
 
@@ -29,7 +29,7 @@ class FileType(Enum):
 class McpKey(Enum):
     """
     The syntax used for the top-level MCP key.
-    
+
     JSON configs use `mcpServers`. TOML configs use `mcp_servers`.
     """
 
@@ -44,16 +44,16 @@ class ConfigLocation:
 
     Attributes:
         app_name: Display name of the application (e.g., "Cursor").
-        path_template: The path containing placeholders (`{home}`, `{appdata}`, `{config}`) 
+        path_template: The path containing placeholders (`{home}`, `{appdata}`, `{config}`)
             that will be replaced with OS-specific directories at runtime.
         file_type: Whether the file is JSON or TOML.
         mcp_key: Whether the file expects `mcpServers` or `mcp_servers`.
-        nested_path: List of keys if the MCP config is nested inside other JSON objects 
+        nested_path: List of keys if the MCP config is nested inside other JSON objects
             rather than living at the root level. None if at the root.
     """
 
     app_name: str
-    path_template: str  
+    path_template: str
     file_type: FileType
     mcp_key: McpKey
     nested_path: list[str] | None = None
@@ -123,7 +123,9 @@ class ConfigLocation:
             # it points at the *local* user, so we build a conventional path
             # relative to the mount root instead.
             if base == home:
-                appdata = Path(os.environ.get("APPDATA", str(base / "AppData" / "Roaming")))
+                appdata = Path(
+                    os.environ.get("APPDATA", str(base / "AppData" / "Roaming"))
+                )
             else:
                 appdata = base / "AppData" / "Roaming"
             config = appdata  # Windows has no XDG-style ~/.config
@@ -331,8 +333,8 @@ def discover_configs(
 def get_default_source() -> Path | None:
     """
     Find the default source config file.
-    
-    By default, synchromcp treats Claude Desktop as the canonical source of truth 
+
+    By default, synchromcp treats Claude Desktop as the canonical source of truth
     for MCP configurations. Returns the path if it exists, otherwise None.
     """
     home = Path.home()

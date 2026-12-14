@@ -1,45 +1,35 @@
 name: Release
-
 on:
   push:
     tags:
       - "v*"
-
 permissions:
   contents: write
   id-token: write
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # For hatch-vcs
-
+          fetch-depth: 0 # For hatch-vcs
       - name: Install uv
         uses: astral-sh/setup-uv@v4
         with:
           version: "latest"
-
       - name: Set up Python
         run: uv python install 3.12
-
       - name: Install dependencies (including dev and docs)
         run: uv sync --all-extras
-
       - name: Build package
         run: uv build
-
       - name: Build docs
         run: uv run zensical build --clean
-
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: dist
           path: dist/
-
   publish:
     needs: build
     runs-on: ubuntu-latest
@@ -52,22 +42,18 @@ jobs:
         with:
           name: dist
           path: dist/
-
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
-
   github-release:
     needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist/
-
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
         with:
